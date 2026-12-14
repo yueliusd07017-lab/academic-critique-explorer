@@ -27,14 +27,16 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'article' | 'article2' | 'archive' | 'cases' | 'analogy'>('article');
+  const [activeTab, setActiveTab] = useState<'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy'>('paradigm');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
+  const [isPlaying3, setIsPlaying3] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   
   const videoRef1 = useRef<HTMLVideoElement>(null);
   const videoRef2 = useRef<HTMLVideoElement>(null);
+  const videoRef3 = useRef<HTMLVideoElement>(null);
 
   const appUrl = typeof window !== 'undefined' ? window.location.origin : "https://ais-dev-rovjy3pgtw2ktw6jbc4in6-799145491163.us-east1.run.app";
 
@@ -108,6 +110,17 @@ export default function App() {
             {/* Navigation Tabs */}
             <nav className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-sm overflow-x-auto max-w-full">
               <button
+                onClick={() => setActiveTab('paradigm')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'paradigm' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <FileText className="w-4 h-4" />
+                <span>Paradigm Shift or Cargo Cult? (新文章)</span>
+              </button>
+              <button
                 onClick={() => setActiveTab('article')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
                   activeTab === 'article' 
@@ -115,8 +128,8 @@ export default function App() {
                     : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
                 }`}
               >
-                <FileText className="w-4 h-4" />
-                <span>The Untouchable Crisis (主文章)</span>
+                <BookOpen className="w-4 h-4" />
+                <span>The Untouchable Crisis</span>
               </button>
               <button
                 onClick={() => setActiveTab('article2')}
@@ -126,7 +139,7 @@ export default function App() {
                     : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
                 }`}
               >
-                <BookOpen className="w-4 h-4" />
+                <AlertTriangle className="w-4 h-4" />
                 <span>Nature Paper Case & Essay</span>
               </button>
               <button
@@ -138,7 +151,7 @@ export default function App() {
                 }`}
               >
                 <ImageIcon className="w-4 h-4" />
-                <span>PubPeer Screenshots Archive</span>
+                <span>PubPeer Archive</span>
               </button>
               <button
                 onClick={() => setActiveTab('cases')}
@@ -148,7 +161,7 @@ export default function App() {
                     : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
                 }`}
               >
-                <AlertTriangle className="w-4 h-4" />
+                <Layers className="w-4 h-4" />
                 <span>Case Studies</span>
               </button>
               <button
@@ -169,6 +182,128 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'paradigm' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            {/* Paradigm Shift or Cargo Cult Science Essay */}
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                  Scholarly Monograph & Formal Verification
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  Is It a Paradigm Shift, or Is the Entire Academic Community Practicing Pseudoscience?
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Yue Liu (刘跃)
+                </p>
+                <p className="text-xs text-slate-400">
+                  Examining AI Formal Verification, Microwave Absorption Misconceptions, and Cargo Cult Science
+                </p>
+              </div>
+
+              {/* Video Player for DeepMind Formal Verification */}
+              <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden p-4 space-y-3">
+                <div className="flex items-center justify-between text-xs text-slate-400">
+                  <span className="font-semibold text-rose-400 flex items-center gap-1.5">
+                    <Video className="w-4 h-4" /> AI Formal Verification: DeepMind Lean 4 Checking 2.4 Million Papers
+                  </span>
+                  <span>Local Media Attachment</span>
+                </div>
+                <div className="relative bg-black flex items-center justify-center aspect-video rounded-lg overflow-hidden">
+                  <video
+                    ref={videoRef3}
+                    src="/public/assets/aistudio/13441748073456892_5f4360c4.mp4"
+                    className="w-full h-full object-contain"
+                    controls
+                    onPlay={() => setIsPlaying3(true)}
+                    onPause={() => setIsPlaying3(false)}
+                  />
+                </div>
+              </div>
+
+              {/* Abstract */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Abstract</h2>
+                <p className="text-sm text-slate-300 leading-relaxed italic">
+                  The statistical assertion that "95% of SCI papers are garbage" is progressively being validated and proved by AI. However, we cannot expect too much yet: template standards of garbage papers and error types detectable by AI still depend on human cognitive baselines. When recent breakthroughs like DeepMind's Lean 4 formal verification check 2.4 million mathematics and computer science papers and expose over 1,109 papers whose key conclusions do not hold up, we must ask: Is the widespread propagation of elementary errors a matter of "paradigm shift," or is the academic establishment operating as a faction-ridden martial arts world practicing cargo cult science?
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">1. AI, Cognitive Baselines, and Garbage Papers</h3>
+                <p>
+                  While AI serves as an immensely powerful logical tool, it cannot subjectively and independently identify logical errors without the underlying design and cognitive baseline provided by human programmers. As recently demonstrated when DeepMind open-sourced formal verification projects on GitHub—feeding 2.4 million papers into the Lean 4 theorem prover where proofs must run like computer code—over 1,109 papers had their key conclusions exposed as flawed. 
+                </p>
+                <p>
+                  Yet, AI has notable boundaries. The template standards of garbage papers and the types of errors AI can detect still rely heavily on foundational human cognition. When AI is applied to specific complex physical domains like microwave absorption, it often stumbles because its programmers inherit decades of mainstream dogmatic misconceptions.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">2. The Blind Spots of AI and Half a Century of Human Oversight</h3>
+                <p>
+                  Consider the domain of microwave absorption. Numerous fundamental errors persist across thousands of SCI publications—errors that are not deeply obscure, yet neither AI nor mainstream researchers have independently flagged them for over half a century:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 text-xs md:text-sm text-slate-300">
+                  <li><strong>Film vs. Material Confusion:</strong> Impedance matching theory confuses films and bulk materials.</li>
+                  <li><strong>Non-absorbing Films:</strong> For films that do not absorb microwaves, reflection loss RL = 1; even if Zin = Z0, there is no absorption peak.</li>
+                  <li><strong>Monotonic Decrease:</strong> When incident microwaves entirely enter the material, RL decreases monotonically; even if Zin = Z0, no absorption peak exists.</li>
+                  <li><strong>Phase & Amplitude:</strong> At absorption peaks, |R2| is not minimal, but maximal. Absorption peaks occur at phase shifts greater than 180 degrees.</li>
+                  <li><strong>Interference vs. Resonance:</strong> Film absorption peaks are the result of multi-beam interference between front and rear interfaces, not material intrinsic resonant attenuation.</li>
+                  <li><strong>Single Peak Limit:</strong> Polar plots reveal the inner spiral of |R2|, proving a film generally has at most one absorption peak where Zin = Z0.</li>
+                  <li><strong>Quarter-Wavelength Omission:</strong> The quarter-wavelength theory completely ignores the phase effects of the front and rear interfaces.</li>
+                </ul>
+
+                <h3 className="text-xl font-bold text-white pt-4">3. Widespread Undergraduate-Level Errors in SCI Literature</h3>
+                <p>
+                  SCI literature has long propagated undergraduate-level errors without AI or editorial oversight catching them:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 text-xs md:text-sm text-slate-300">
+                  <li>Confusing Zin and ZM across vast swathes of literature.</li>
+                  <li>Describing RL as the superposition of reflected and incident waves instead of interference between co-propagating reflected beams, confusing traveling waves with standing waves.</li>
+                  <li>Treating wave amplitude superposition as energy superposition.</li>
+                  <li>Treating material permittivity and permeability as functions of film thickness.</li>
+                </ul>
+
+                <h3 className="text-xl font-bold text-white pt-4">4. When AI Defends Mainstream Consensus</h3>
+                <p>
+                  When these errors are pointed out, many AIs still reflexively defend mainstream consensus:
+                </p>
+                <blockquote className="border-l-4 border-rose-500 pl-4 py-2 italic text-slate-400 my-4 bg-slate-950/50 rounded-r-lg">
+                  "Impedance matching errors are individual mistakes, and mainstream scientists are not responsible." — Yet when every SCI paper repeats the identical error, shielding the collective under the guise of isolated individual mistakes is intellectually dishonest.
+                </blockquote>
+                <p>
+                  AI often argues that because Zin = Z0 incorporates interference, impedance matching accounts for interference. But impedance matching equations lack the mathematical expression for R2! How can a theory account for interference when its foundational equations omit the second interface reflection?
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">5. Paradigm Shift or Cargo Cult Science?</h3>
+                <p>
+                  Some argue that moving from impedance matching theory to wave mechanics theory represents a <em>paradigm shift</em>. However, transmission-line theory accounted for interface phase effects long before impedance matching theory became dogma. Correcting the quarter-wavelength theory or impedance matching theory is not a paradigm shift; it is simple, necessary **error correction**.
+                </p>
+                <p>
+                  The fundamental problem is not a lack of paradigm shifts, but the entrenchment of **Cargo Cult Science**. As noted by the <em>Science and Technology Daily</em> (2018-10-18):
+                </p>
+                <blockquote className="border-l-4 border-indigo-500 pl-4 py-2 italic text-slate-300 my-4 bg-slate-950/50 rounded-r-lg">
+                  "In a certain sense, the academic community resembles a faction-ridden 'martial arts world,' where academic authorities wield power akin to 'sect leaders,' and ordinary scholars lack the strength to challenge their viewpoints. As the number of erroneous papers being published increases and more researchers follow the trend, everyone becomes a beneficiary, tacitly allowing these incorrect viewpoints to continue propagating."
+                </blockquote>
+                <p>
+                  When upstream foundational theorems collapse—as formally proven by Lean 4 formal verification across thousands of mathematical papers—past reliance on citation-inflated academic authority meets its reckoning. True scientific integrity demands that we stop dressing up basic error correction as grand paradigm shifts and face the reality of institutional pseudoscience.
+                </p>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & Investigation Notes</h4>
+                <ul className="text-xs text-slate-400 space-y-2">
+                  <li>[1] DeepMind, Formal Papers Project (Lean 4 Formal Verification of 2.4M Mathematics & Computer Science Papers), GitHub, 2026.</li>
+                  <li>[2] Science and Technology Daily, <em>“Deception Spanning Over a Decade: Academic 'Masters' in the Field of Stem Cells Fall from Grace”</em> (Oct 18, 2018).</li>
+                  <li>[3] Yue Liu, Ying Liu, M. G. B. Drew, <em>Review: Recognizing problems in publications concerned with microwave absorption film and providing corrections</em>, IECR (2025).</li>
+                  <li>[4] Yue Liu, Preprints.org & viXra Preprints on Academic Silence and Institutional Resistance (2025).</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
         {activeTab === 'article' && (
           <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
             {/* Scholarly Essay Paper */}
@@ -232,7 +367,7 @@ export default function App() {
 
                 <h3 className="text-xl font-bold text-white pt-4">5. Fundamental Conceptual Confusion and the Autocracy of Tone-Policing</h3>
                 <p>
-                  When mainstream authorities confuse films and materials, Z_in and Z_M, films and interfaces, standing waves and unidirectional propagating waves, or wave superposition and energy superposition; when scientists working in microwave absorption do not even know the definition of reflection loss (RL) and mistake it for the energy sum of incident and reflected beams—you are forbidden from speaking forcefully. You are forbidden from mocking the abysmal theoretical competence of mainstream authorities, and forbidden from pointing out that these are errors undergraduate students should never commit.
+                  When mainstream authorities confuse films and materials, Zin and ZM, films and interfaces, standing waves and unidirectional propagating waves, or wave superposition and energy superposition; when scientists working in microwave absorption do not even know the definition of reflection loss (RL) and mistake it for the energy sum of incident and reflected beams—you are forbidden from speaking forcefully. You are forbidden from mocking the abysmal theoretical competence of mainstream authorities, and forbidden from pointing out that these are errors undergraduate students should never commit.
                 </p>
                 <p>
                   This brings us to <em>The Autocracy of Tone-Policing: When "All" is an Objective Empirical Fact Rather Than an "Extreme Generalization"</em>. If your science is sound, you have the unshakeable confidence of truth. Defamation and rumors are weapons that the weak must possess in an asymmetric battlefield. Novels use fiction and allegory to expose reality, and biographical fiction based on facts can win Nobel Prizes. Why shouldn't we establish a "Social Progress Award" for factual-based rumors and whistleblowing?
@@ -553,9 +688,9 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <header className="border-t border-slate-800 bg-slate-900/50 py-6 text-center text-xs text-slate-500">
+      <footer className="border-t border-slate-800 bg-slate-900/50 py-6 text-center text-xs text-slate-500">
         <p>Academic Critique & Institutional Transparency Explorer • Authored by Yue Liu (刘跃) • Archived Screenshots</p>
-      </header>
+      </footer>
     </div>
   );
 }
