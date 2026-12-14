@@ -1,0 +1,6 @@
+{
+  "name": "Academic Critique & Institutional Transparency",
+  "description": "An analytical exploration of institutional conformity, error detection, and systemic parallels in modern scientific publishing and societal power structures.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
