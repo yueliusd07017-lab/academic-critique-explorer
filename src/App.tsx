@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'article2' | 'article' | 'archive' | 'cases' | 'analogy'>('article2');
+  const [activeTab, setActiveTab] = useState<'article' | 'article2' | 'archive' | 'cases' | 'analogy'>('article');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -108,17 +108,6 @@ export default function App() {
             {/* Navigation Tabs */}
             <nav className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-sm overflow-x-auto max-w-full">
               <button
-                onClick={() => setActiveTab('article2')}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
-                  activeTab === 'article2' 
-                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
-                }`}
-              >
-                <FileText className="w-4 h-4" />
-                <span>Nature Paper Case & Essay (新文章)</span>
-              </button>
-              <button
                 onClick={() => setActiveTab('article')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
                   activeTab === 'article' 
@@ -126,8 +115,19 @@ export default function App() {
                     : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
                 }`}
               >
+                <FileText className="w-4 h-4" />
+                <span>The Untouchable Crisis (主文章)</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('article2')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'article2' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
                 <BookOpen className="w-4 h-4" />
-                <span>The Untouchable Crisis</span>
+                <span>Nature Paper Case & Essay</span>
               </button>
               <button
                 onClick={() => setActiveTab('archive')}
@@ -169,6 +169,102 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'article' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            {/* Scholarly Essay Paper */}
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                  Scholarly Monograph & Essay
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  The Untouchable Crisis: Authority, Conformity, and Academic Silence in Modern Science
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Yue Liu (刘跃)
+                </p>
+                <p className="text-xs text-slate-400">
+                  Independent Researcher & Error Detector | Preprints.org, viXra & Substack
+                </p>
+              </div>
+
+              {/* Abstract */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Abstract</h2>
+                <p className="text-sm text-slate-300 leading-relaxed italic">
+                  Modern science presents itself as an objective sanctuary of rigorous peer review, rational debate, and truth-seeking. However, a closer examination of institutional publishing reveals a deeply entrenched crisis of academic silence, conformity, and active suppression of error correction. When fundamental misconceptions—such as quarter-wavelength cancellation errors in microwave absorption or dimensional inconsistencies in optical and electrical conductivity—persist across hundreds of SCI papers, whistleblowers attempting corrections on platforms like PubPeer frequently encounter moderator refusals and institutional censorship. This article explores the systemic parallels between institutionalized cartels and modern academic publishing, analyzing why pointing out errors has become a dangerous transgression in a system practicing cargo cult science.
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">1. Introduction: The Façade of Rigor</h3>
+                <p>
+                  In contemporary academia, high-impact journals and peer-review committees project an aura of immaculate authority. Much like a high-profile legal television channel operated behind the scenes by criminal syndicates, modern academic publishing often maintains an immaculate facade of "peer-reviewed excellence" while harboring systemic negligence beneath the surface. Nobel laureate Tasuku Honjo famously noted that 90% of views published in top magazines like CNS (Cell, Nature, Science) are incorrect. Yet, pointing out these errors or proposing fundamental corrections is met with institutional hostility, career threats, or administrative censorship.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">2. The Anatomy of Academic Silence & Cargo Cult Science</h3>
+                <p>
+                  As Richard Feynman famously described, "cargo cult science" refers to scientific investigations that follow all the apparent precepts and forms of scientific investigation, but are missing something essential. When researchers blindly copy foundational formulas without verifying physical dimensions or transmission-line wave superposition principles, errors propagate unchecked across thousands of citations. 
+                </p>
+                <p>
+                  Why do senior experts remain silent? As observed by Simine Vazire in <em>Nature</em> (2020), error detectors are frequently told by advisers that publishing criticisms has "crossed a line" and that they should never do it again. Timidity triumphs over truth. The fear of disrupting the majority consensus creates an atmosphere of enforced silence.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">3. Empirical Evidence: PubPeer Refusals and Censored Corrections</h3>
+                <p>
+                  The reluctance of the scientific establishment to confront its own errors is nowhere more evident than in post-publication peer review platforms. When researchers submit rigorous mathematical derivations and dimensional analyses demonstrating fatal flaws in published literature—such as invalid conductivity relations across 91+ papers in over 20 SCI journals, or standing wave vs. reflection-loss confusion in microwave absorption—moderators on platforms like PubPeer frequently refuse and hide these comments from public view.
+                </p>
+                <blockquote className="border-l-4 border-rose-500 pl-4 py-2 italic text-slate-400 my-4 bg-slate-950/50 rounded-r-lg">
+                  "While you are demanding that journal papers are wrong, a thorough case study is required... every research is relatively correct or wrong according to the era." (Response from peer-reviewed editorial feedback).
+                </blockquote>
+                <p>
+                  Such bureaucratic evasions attempt to normalize falsehood under the guise of historical relativism, shielding low-quality citation rings from accountability.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">4. The Power Asymmetry: Crushing the Vulnerable Like Ants</h3>
+                <p>
+                  In the modern scientific hierarchy, when academic authorities wish to slander or spread rumors about an ordinary individual or whistleblower, it is effortlessly accomplished. Such tragedies are commonplace: crushing an ordinary person is as effortless as stepping on an ant, and nobody cares. Historical and contemporary figures such as Shuxiang (束星北), Zhu Yuejun (朱跃军), and Yitang Zhang (张益唐) stand as testaments to marginalization and institutional exile.
+                </p>
+                <p>
+                  Conversely, when academic authorities are caught fabricating data, exposing them encounters insurmountable resistance. Slander, character assassination, and administrative retaliation are immediately deployed against critics. When authorities are cornered, they simply swap or patch data, repackaging the fraud under the excuse that minor data adjustments do not affect the main conclusions—while conveniently ignoring the fact that the conclusions themselves are fundamentally wrong and constitute academic garbage. Meanwhile, prestigious journals like Nature repeatedly stand by and shield fabricators.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">5. Fundamental Conceptual Confusion and the Autocracy of Tone-Policing</h3>
+                <p>
+                  When mainstream authorities confuse films and materials, Z_in and Z_M, films and interfaces, standing waves and unidirectional propagating waves, or wave superposition and energy superposition; when scientists working in microwave absorption do not even know the definition of reflection loss (RL) and mistake it for the energy sum of incident and reflected beams—you are forbidden from speaking forcefully. You are forbidden from mocking the abysmal theoretical competence of mainstream authorities, and forbidden from pointing out that these are errors undergraduate students should never commit.
+                </p>
+                <p>
+                  This brings us to <em>The Autocracy of Tone-Policing: When "All" is an Objective Empirical Fact Rather Than an "Extreme Generalization"</em>. If your science is sound, you have the unshakeable confidence of truth. Defamation and rumors are weapons that the weak must possess in an asymmetric battlefield. Novels use fiction and allegory to expose reality, and biographical fiction based on facts can win Nobel Prizes. Why shouldn't we establish a "Social Progress Award" for factual-based rumors and whistleblowing?
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">6. In Defense of Rumor in an Imperfect World</h3>
+                <p>
+                  In an open society, it is trivial and harmless for the weak to spread rumors about the strong or question authority without prior evidence (as explored in <em>In Defense of Rumor in an Opaque and Imperfect World: Why an Open Society Must Defend the Sovereign Right to Question Authority Without Prior Evidence</em>). But the powerful must NEVER slander the weak, and the academic elite must NEVER fabricate rumors against vulnerable dissidents.
+                </p>
+                <p>
+                  An open society cannot tolerate the autocratic double standard: <em>"The magistrates are free to burn down houses, while the common people are forbidden even to light lamps"</em> (只许官府放火，不许百姓点灯).
+                </p>
+                <p className="text-rose-300 font-bold text-center my-6">
+                  Hereby, we issue a public challenge once again: <br />
+                  <span className="text-white text-lg">"Is there anyone in the mainstream academic community who dares claim their papers have zero fabrication?"</span>
+                </p>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & Related Monograph Concepts</h4>
+                <ul className="text-xs text-slate-400 space-y-2">
+                  <li>[1] Yue Liu, <em>The Reluctance to Criticize the Errors of the Majority: Authority, Conformity, and Academic Silence</em>, Preprints.org 2025.</li>
+                  <li>[2] Yue Liu, <em>In Defense of Rumor in an Opaque and Imperfect World: Why an Open Society Must Defend the Sovereign Right to Question Authority Without Prior Evidence</em>.</li>
+                  <li>[3] Yue Liu, <em>The Autocracy of Tone-Policing: When "All" is an Objective Empirical Fact Rather Than an "Extreme Generalization"</em>.</li>
+                  <li>[4] S. Vazire, A toast to the error detectors, <em>Nature</em> 577 (2020) 9.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
         {activeTab === 'article2' && (
           <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
             {/* Scholarly Essay Paper on Nature Paper Exposure */}
@@ -259,79 +355,6 @@ export default function App() {
                   <li>[2] China Science Daily, <em>“70% experiments redone! Shenzhen University PhD student: Never thought of giving up”</em> (June 12, 2025).</li>
                   <li>[3] PubPeer Database & Independent Investigator "Geng" (耿同学) Data Analysis Threads, Dec 2025.</li>
                   <li>[4] Yue Liu (刘跃), Critical Commentary on Institutional Science and Fabrication Culture, 2025.</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        )}
-
-        {activeTab === 'article' && (
-          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
-            {/* Scholarly Essay Paper */}
-            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
-              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
-                  Scholarly Monograph & Essay
-                </span>
-                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
-                  The Untouchable Crisis: Authority, Conformity, and Academic Silence in Modern Science
-                </h1>
-                <p className="text-base font-medium text-rose-300">
-                  Yue Liu (刘跃)
-                </p>
-                <p className="text-xs text-slate-400">
-                  Independent Researcher & Error Detector | Preprints.org, viXra & Substack
-                </p>
-              </div>
-
-              {/* Abstract */}
-              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
-                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Abstract</h2>
-                <p className="text-sm text-slate-300 leading-relaxed italic">
-                  Modern science presents itself as an objective sanctuary of rigorous peer review, rational debate, and truth-seeking. However, a closer examination of institutional publishing reveals a deeply entrenched crisis of academic silence, conformity, and active suppression of error correction. When fundamental misconceptions—such as quarter-wavelength cancellation errors in microwave absorption or dimensional inconsistencies in optical and electrical conductivity—persist across hundreds of SCI papers, whistleblowers attempting corrections on platforms like PubPeer frequently encounter moderator refusals and institutional censorship. This article explores the systemic parallels between institutionalized cartels and modern academic publishing, analyzing why pointing out errors has become a dangerous transgression in a system practicing cargo cult science.
-                </p>
-              </div>
-
-              {/* Body Content */}
-              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
-                <h3 className="text-xl font-bold text-white pt-4">1. Introduction: The Façade of Rigor</h3>
-                <p>
-                  In contemporary academia, high-impact journals and peer-review committees project an aura of immaculate authority. Much like a high-profile legal television channel operated behind the scenes by criminal syndicates, modern academic publishing often maintains an immaculate facade of "peer-reviewed excellence" while harboring systemic negligence beneath the surface. Nobel laureate Tasuku Honjo famously noted that 90% of views published in top magazines like CNS (Cell, Nature, Science) are incorrect. Yet, pointing out these errors or proposing fundamental corrections is met with institutional hostility, career threats, or administrative censorship.
-                </p>
-
-                <h3 className="text-xl font-bold text-white pt-4">2. The Anatomy of Academic Silence & Cargo Cult Science</h3>
-                <p>
-                  As Richard Feynman famously described, "cargo cult science" refers to scientific investigations that follow all the apparent precepts and forms of scientific investigation, but are missing something essential. When researchers blindly copy foundational formulas without verifying physical dimensions or transmission-line wave superposition principles, errors propagate unchecked across thousands of citations. 
-                </p>
-                <p>
-                  Why do senior experts remain silent? As observed by Simine Vazire in <em>Nature</em> (2020), error detectors are frequently told by advisers that publishing criticisms has "crossed a line" and that they should never do it again. Timidity triumphs over truth. The fear of disrupting the majority consensus creates an atmosphere of enforced silence.
-                </p>
-
-                <h3 className="text-xl font-bold text-white pt-4">3. Empirical Evidence: PubPeer Refusals and Censored Corrections</h3>
-                <p>
-                  The reluctance of the scientific establishment to confront its own errors is nowhere more evident than in post-publication peer review platforms. When researchers submit rigorous mathematical derivations and dimensional analyses demonstrating fatal flaws in published literature—such as invalid conductivity relations across 91+ papers in over 20 SCI journals, or standing wave vs. reflection-loss confusion in microwave absorption—moderators on platforms like PubPeer frequently refuse and hide these comments from public view.
-                </p>
-                <blockquote className="border-l-4 border-rose-500 pl-4 py-2 italic text-slate-400 my-4 bg-slate-950/50 rounded-r-lg">
-                  "While you are demanding that journal papers are wrong, a thorough case study is required... every research is relatively correct or wrong according to the era." (Response from peer-reviewed editorial feedback).
-                </blockquote>
-                <p>
-                  Such bureaucratic evasions attempt to normalize falsehood under the guise of historical relativism, shielding low-quality citation rings from accountability.
-                </p>
-
-                <h3 className="text-xl font-bold text-white pt-4">4. Conclusion: Reclaiming Scientific Integrity</h3>
-                <p>
-                  If modern science is to escape its institutional crisis, the suppression of critical discourse must end. Error detectors must be celebrated rather than silenced. True scientific progress requires transparency, unhindered post-publication review, and the courage to dismantle dogmatic conformity.
-                </p>
-              </div>
-
-              {/* References */}
-              <div className="border-t border-slate-800 pt-6 space-y-3">
-                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & Preprints</h4>
-                <ul className="text-xs text-slate-400 space-y-2">
-                  <li>[1] Yue Liu, <em>The Reluctance to Criticize the Errors of the Majority: Authority, Conformity, and Academic Silence in Scholarly Discourse</em>, Preprints.org 2025, DOI: 10.20944/preprints202507.2515.v1</li>
-                  <li>[2] Yue Liu, <em>The Entrenched Problems of Scientific Progress: An Analysis of Institutional Resistance and Systemic Barriers to Innovation</em>, Preprints.org 2025, DOI: 10.20944/preprints202507.2152.v1</li>
-                  <li>[3] Liu, Yue, <em>The Untouchable Crisis: Academic Silence, Authority Conformity, and the Suppression of Critical Discourse in Modern Science</em>, ai.viXra.org 2509.0016, 2025.</li>
-                  <li>[4] S. Vazire, A toast to the error detectors, <em>Nature</em> 577(7788) (2020) 9.</li>
                 </ul>
               </div>
             </article>
@@ -530,9 +553,9 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="border-t border-slate-800 bg-slate-900/50 py-6 text-center text-xs text-slate-500">
+      <header className="border-t border-slate-800 bg-slate-900/50 py-6 text-center text-xs text-slate-500">
         <p>Academic Critique & Institutional Transparency Explorer • Authored by Yue Liu (刘跃) • Archived Screenshots</p>
-      </footer>
+      </header>
     </div>
   );
 }
