@@ -27,16 +27,20 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy'>('paradigm');
+  const [activeTab, setActiveTab] = useState<'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty'>('poverty');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
   const [isPlaying3, setIsPlaying3] = useState(false);
+  const [isPlaying4, setIsPlaying4] = useState(false);
+  const [isPlaying5, setIsPlaying5] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   
   const videoRef1 = useRef<HTMLVideoElement>(null);
   const videoRef2 = useRef<HTMLVideoElement>(null);
   const videoRef3 = useRef<HTMLVideoElement>(null);
+  const videoRef4 = useRef<HTMLVideoElement>(null);
+  const videoRef5 = useRef<HTMLVideoElement>(null);
 
   const appUrl = typeof window !== 'undefined' ? window.location.origin : "https://ais-dev-rovjy3pgtw2ktw6jbc4in6-799145491163.us-east1.run.app";
 
@@ -51,28 +55,28 @@ export default function App() {
       id: 1,
       title: "PubPeer Comment Refusal: PANI/Graphene Aerogel (Composites Part B, 2019)",
       filename: "1_b9a5e8fb.jpg",
-      path: "/public/assets/aistudio/1_b9a5e8fb.jpg",
+      path: "/assets/aistudio/1_b9a5e8fb.jpg",
       description: "Addressing standing wave vs. interference of reflected beams and omission of interface phase effects in quarter-wavelength models, marked as 'Refused / Hidden from public'."
     },
     {
       id: 2,
       title: "PubPeer Comment Refusal: EMW Absorbers Review (Physica Status Solidi (a), 2024)",
       filename: "2_dae4e4e6.jpg",
-      path: "/public/assets/aistudio/2_dae4e4e6.jpg",
+      path: "/assets/aistudio/2_dae4e4e6.jpg",
       description: "Correcting wave superposition misconceptions in impedance matching (IM) theory, citing Yue Liu et al. (IECR, 2025), marked as 'Refused'."
     },
     {
       id: 3,
       title: "PubPeer Comment Refusal: ZnO & Carbonyl Iron Composite (Physica B, 2011)",
       filename: "3_ef77f0dd.jpg",
-      path: "/public/assets/aistudio/3_ef77f0dd.jpg",
+      path: "/assets/aistudio/3_ef77f0dd.jpg",
       description: "Clarifying quarter-wavelength cancellation description and standing wave mechanics, marked as 'Refused'."
     },
     {
       id: 4,
       title: "PubPeer Comment Refusal: Conductivity Dimensional Errors (J. Mater. Sci., 2022)",
       filename: "4_de5d60c9.jpg",
-      path: "/public/assets/aistudio/4_de5d60c9.jpg",
+      path: "/assets/aistudio/4_de5d60c9.jpg",
       description: "Demonstrating through dimensional analysis that widely cited electrical and optical conductivity relations are invalid across 91+ papers, marked as 'Refused'."
     }
   ];
@@ -110,6 +114,28 @@ export default function App() {
             {/* Navigation Tabs */}
             <nav className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-sm overflow-x-auto max-w-full">
               <button
+                onClick={() => setActiveTab('poverty')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'poverty' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <ShieldAlert className="w-4 h-4" />
+                <span>Theoretical Poverty & Pedigree (新 SSRN)</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('alchemy')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'alchemy' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <FileText className="w-4 h-4" />
+                <span>Science vs. Alchemy</span>
+              </button>
+              <button
                 onClick={() => setActiveTab('paradigm')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
                   activeTab === 'paradigm' 
@@ -117,8 +143,8 @@ export default function App() {
                     : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
                 }`}
               >
-                <FileText className="w-4 h-4" />
-                <span>Paradigm Shift or Cargo Cult? (新文章)</span>
+                <BookOpen className="w-4 h-4" />
+                <span>Paradigm or Cargo Cult?</span>
               </button>
               <button
                 onClick={() => setActiveTab('article')}
@@ -128,7 +154,7 @@ export default function App() {
                     : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
                 }`}
               >
-                <BookOpen className="w-4 h-4" />
+                <ShieldAlert className="w-4 h-4" />
                 <span>The Untouchable Crisis</span>
               </button>
               <button
@@ -140,7 +166,7 @@ export default function App() {
                 }`}
               >
                 <AlertTriangle className="w-4 h-4" />
-                <span>Nature Paper Case & Essay</span>
+                <span>Nature Paper Case</span>
               </button>
               <button
                 onClick={() => setActiveTab('archive')}
@@ -182,6 +208,222 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'poverty' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            {/* Theoretical Poverty Essay */}
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                  SSRN Scholarly Monograph & Institutional Critique
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  The Theoretical Poverty of Modern Academia: Evidence of Widespread Intellectual Decline in Contemporary Scientific Research
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Yue Liu (刘跃)
+                </p>
+                <div className="text-xs text-slate-400 space-y-1">
+                  <p>Published: September 05, 2025</p>
+                  <p className="font-mono text-indigo-400">
+                    SSRN: <a href="https://ssrn.com/abstract=5463155" target="_blank" rel="noreferrer" className="underline">5463155</a> | DOI: <a href="http://dx.doi.org/10.2139/ssrn.5463155" target="_blank" rel="noreferrer" className="underline">10.2139/ssrn.5463155</a>
+                  </p>
+                </div>
+              </div>
+
+              {/* Video Player for Theoretical Poverty / Pedigree */}
+              <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden p-4 space-y-3">
+                <div className="flex items-center justify-between text-xs text-slate-400">
+                  <span className="font-semibold text-rose-400 flex items-center gap-1.5">
+                    <Video className="w-4 h-4" /> 专题视频：学术造假的院士带出杰青，三代学者一脉相承的造假江湖
+                  </span>
+                  <span>Local Media Asset</span>
+                </div>
+                <div className="relative bg-black flex items-center justify-center aspect-video rounded-lg overflow-hidden">
+                  <video
+                    ref={videoRef5}
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="auto"
+                    onPlay={() => setIsPlaying5(true)}
+                    onPause={() => setIsPlaying5(false)}
+                    onError={(e) => console.error("Video 5 playback error:", e)}
+                  >
+                    <source src="/assets/aistudio/13441832091137910_97275411.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+
+              {/* Abstract */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Abstract & Core Argument</h2>
+                <p className="text-sm text-slate-300 leading-relaxed italic">
+                  Academic misconduct by CAS and CAE academicians breeds and propagates downward to fabricated National Science Fund for Distinguished Young Scholars ('Jieqing'). Only those with extremely low theoretical capability have the genuine motivation to fabricate data—Feynman would never fabricate. Modern scientists mistake experimenting for doing science, completely neglecting the elevation of their theoretical proficiency. When academic authorities rise to power via top-tier journal publications, occupy administrative positions, and dictate research directions, the entire academic system becomes deeply compromised and dark.
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">1. The Pedigree of Academic Misconduct: From Academicians to "Jieqing"</h3>
+                <p>
+                  As Prof. Rao Yi and independent critics have long noted, the root cause of academic misconduct in contemporary science lies at the very apex of the institutional hierarchy: the CAS and CAE academicians. When academicians themselves are implicated in data fabrication or unpunished paper manipulation, their mentorship inevitably transmits these corrupt practices downward.
+                </p>
+                <p>
+                  An academician engaged in questionable publications mentors graduate students who go on to become National Science Fund for Distinguished Young Scholars ("Jieqing"). These "Jieqing" recipients subsequently mentor associate researchers and PhD students who follow the exact same path. Across three generations—seniors, middle-tier elites, and junior researchers—we witness an unbroken hereditary lineage of academic fabrication, capable of "opening a sect and establishing a school" in the academic underworld.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">2. Why Feynman Would Never Fabricate: The Physics of Theoretical Poverty</h3>
+                <p>
+                  Why do researchers fabricate data? In Yue Liu’s analysis, <strong>only those with extremely low theoretical capability have the motivation to fabricate</strong>. 
+                </p>
+                <p>
+                  A genuine physicist or theoretical scholar possesses rigorous logical frameworks, deep mathematical intuition, and absolute confidence in first principles. Richard Feynman would never fabricate data because when your theoretical understanding is profound, empirical results either validate your model or guide you to refine your abstract framework. Fabrication is the weapon of the intellectually destitute—those who lack the theoretical competence to uncover real truths and therefore must manufacture fake empirical triumphs to secure grants and promotions.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">3. Experimenting Is Not Doing Science</h3>
+                <p>
+                  Modern scientific culture suffers from an epidemic of anti-intellectual empiricism: scientists mistake operating laboratory instruments and accumulating data points for "doing science." 
+                </p>
+                <p>
+                  They spend countless hours on tedious laboratory synthesis and data curve fitting while completely neglecting the elevation of their theoretical proficiency. Their theoretical level is abysmally poor. When experimental anomalies arise, instead of questioning their fundamental assumptions or deriving theoretical corrections, they resort to selective data curation, massaging numbers, or outright fabrication to fit consensus dogmas.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">4. The Dark Reality of Academic Authorities</h3>
+                <p>
+                  Many contemporary academic authorities owe their positions entirely to cumulative citation rings and top-tier journal (CNS) publication metrics rather than genuine theoretical breakthroughs. Once installed in leadership positions across universities and research institutes, they control funding allocation, dictate review panels, and suppress critical dissent. 
+                </p>
+                <p>
+                  When institutional investigations into high-profile paper fabrication routinely issue superficial exonerations ("no fabrication found"), it exposes the profound insular protectionism of the academic elite. Only by confronting this theoretical poverty and breaking the hereditary chains of academic misconduct can genuine scientific progress be restored.
+                </p>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & SSRN Publication</h4>
+                <ul className="text-xs text-slate-400 space-y-2">
+                  <li>[1] Yue Liu, <em>The Theoretical Poverty of Modern Academia: Evidence of Widespread Intellectual Decline in Contemporary Scientific Research</em>, SSRN Electronic Journal, Sept 05, 2025. DOI: <a href="http://dx.doi.org/10.2139/ssrn.5463155" target="_blank" rel="noreferrer" className="text-indigo-400 underline">10.2139/ssrn.5463155</a>.</li>
+                  <li>[2] Critical Reflections on Institutional Governance and Academic Misconduct Pedigree (2025-2026).</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
+        {activeTab === 'alchemy' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            {/* Science vs. Alchemy Essay */}
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                  Epistemological Monograph & University Capitalism
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  Why Experimentation Belongs to Alchemy: Yue Liu’s Epistemological Demarcation of Science
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Yue Liu (刘跃)
+                </p>
+                <p className="text-xs text-slate-400">
+                  On the Primacy of Theory, Metaphysical Idealism, and the Corporate Transformation of Modern Universities
+                </p>
+              </div>
+
+              {/* Video Player for University Corporate Transformation */}
+              <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden p-4 space-y-3">
+                <div className="flex items-center justify-between text-xs text-slate-400">
+                  <span className="font-semibold text-rose-400 flex items-center gap-1.5">
+                    <Video className="w-4 h-4" /> 视频反思：当大学沦为公司化 KPI 机器与炼金术工厂
+                  </span>
+                  <span>Local Media Asset</span>
+                </div>
+                <div className="relative bg-black flex items-center justify-center aspect-video rounded-lg overflow-hidden">
+                  <video
+                    ref={videoRef4}
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="auto"
+                    onPlay={() => setIsPlaying4(true)}
+                    onPause={() => setIsPlaying4(false)}
+                    onError={(e) => console.error("Video 4 playback error:", e)}
+                  >
+                    <source src="/assets/aistudio/13441748129659855_d58641f6.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+
+              {/* Abstract */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Abstract</h2>
+                <p className="text-sm text-slate-300 leading-relaxed italic">
+                  In Yue Liu’s epistemological framework, defining experimentation as a form of alchemy and excluding it from the strict definition of science is not a debate over whether experiment or theory is more crucial. The materialist natural world existed long before science was born, and excluding experiment from science does not deny the historical significance of accumulating phenomena and data in alchemy. Science was born not because of experiments, but because of thought, logic, and mature theoretical structures. The triumph of science is the triumph of idealistic metaphysics. Modern academia’s obsession with empirical accumulation over conceptual rigor threatens to drag science back into the dark ages of alchemy.
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">1. Science is Theory, Not Experiment</h3>
+                <p>
+                  A common misunderstanding in modern scientific methodology is that empirical experimentation is the sole defining characteristic of science. However, in Yue Liu’s epistemological demarcation, <strong>science is theory, and science is not experiment</strong>. This classification is a matter of disciplinary taxonomy rather than a ranking of importance. 
+                </p>
+                <p>
+                  Experiments and observational data have existed since antiquity. The materialist natural world operated perfectly well long before modern science emerged. Alchemists accumulated vast quantities of chemical phenomena, metallurgical data, and empirical observations over centuries, yet alchemy remained fundamentally pre-scientific because it lacked mature deductive theory and rigorous logical architecture.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">2. The Triumph of Idealistic Metaphysics</h3>
+                <p>
+                  The birth of genuine science did not originate from empirical accumulation; it arose from thought, logic, and abstract theory. The triumph of science is, at its philosophical core, <strong>the triumph of idealistic metaphysics</strong>—the power of pure human reason to model, deduce, and understand reality through mathematical and logical systems. 
+                </p>
+                <p>
+                  Science places primary emphasis on thought rather than the endless accumulation of experimental phenomena. When modern academia demands that every new idea must be justified by exhaustive empirical data, and that overturning a flawed mainstream theory requires matching the cumulative volume of consensus-backed experimental papers, it completely denies the intellectual, conceptual, and logical essence of science.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">3. The Danger of "Theory Can Be Wrong, Experiments Cannot Be Wrong"</h3>
+                <p>
+                  A dangerous dogma in contemporary research laboratories is the uncritical elevation of empirical output: treating empirical data as infallible while reducing theory to an optional, redundant appendage ("drawing legs on a snake"). 
+                </p>
+                <p>
+                  When researchers assume that experiments are immune to error while theories are endlessly malleable, they invert the scientific hierarchy. Without rigorous theoretical guidance, empirical data is merely a disorganized collection of artifacts—alchemy repackaged in high-tech jargon.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">4. The Corporate Transformation of Universities: KPIs, Alchemy, and the Death of Thought</h3>
+                <p>
+                  This degradation of science into alchemy is deeply intertwined with the corporate transformation of modern universities, as reflected in contemporary critiques. Today, when you walk into a modern university, you rarely hear words like scholarship, contemplation, or philosophical exploration. Instead, the lexicon is dominated by KPIs, performance rankings, audit metrics, efficiency ratios, and conversion rates.
+                </p>
+                <p>
+                  As scholar Gu Yingjian sharply observed:
+                </p>
+                <blockquote className="border-l-4 border-rose-500 pl-4 py-2 italic text-slate-400 my-4 bg-slate-950/50 rounded-r-lg">
+                  "Students increasingly resemble customers; teachers increasingly resemble employees; deans increasingly resemble corporate executives; university presidents increasingly resemble CEOs; and universities increasingly resemble companies that must grow year on year."
+                </blockquote>
+                <p>
+                  A breakthrough that once took decades of deep contemplation, twenty years to write into a book, and a lifetime to await recognition is now squeezed into quarterly performance reports. Universities have established a perverted corporate feedback loop: rankings drive funding, funding drives student recruitment, student recruitment drives tuition, and publications/patents feed the funding cycle. 
+                </p>
+                <p>
+                  When metrics become targets, they cease to be good metrics. Academic scholarship has been co-opted to serve statistics rather than truth. Under this asymmetric corporate governance—where institutions enjoy all the financial dividends while individual scholars bear all the career and ethical risks—genuine intellectual inquiry is suffocated.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">5. Conclusion: Restoring the Primacy of Thought</h3>
+                <p>
+                  To rescue science from the clutches of institutional alchemy, we must restore the supremacy of logical thought and theoretical rigor. Science is not a factory producing high volumes of empirical data; it is a supreme intellectual endeavor driven by reason, critique, and metaphysical clarity. Only by stripping away the corporate KPI treadmill can true academic freedom and scientific progress be revived.
+                </p>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & Monograph Sources</h4>
+                <ul className="text-xs text-slate-400 space-y-2">
+                  <li>[1] Yue Liu (刘跃), <em>On the Epistemological Demarcation of Science and Alchemy: Theory vs. Empirical Accumulation</em>, 2025.</li>
+                  <li>[2] Critical Reflections on Higher Education Governance and University Corporate Standardization (Gu Yingjian et al., 2025).</li>
+                  <li>[3] Preprints.org & viXra Archives on Institutional Epistemology and Academic Reform.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
         {activeTab === 'paradigm' && (
           <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
             {/* Paradigm Shift or Cargo Cult Science Essay */}
@@ -212,12 +454,17 @@ export default function App() {
                 <div className="relative bg-black flex items-center justify-center aspect-video rounded-lg overflow-hidden">
                   <video
                     ref={videoRef3}
-                    src="/public/assets/aistudio/13441748073456892_5f4360c4.mp4"
                     className="w-full h-full object-contain"
                     controls
+                    playsInline
+                    preload="auto"
                     onPlay={() => setIsPlaying3(true)}
                     onPause={() => setIsPlaying3(false)}
-                  />
+                    onError={(e) => console.error("Video 3 playback error:", e)}
+                  >
+                    <source src="/assets/aistudio/13441748073456892_5f4360c4.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
                 </div>
               </div>
 
@@ -430,12 +677,17 @@ export default function App() {
                 <div className="relative bg-black flex items-center justify-center aspect-video rounded-lg overflow-hidden">
                   <video
                     ref={videoRef2}
-                    src="/public/assets/aistudio/13441693095823422_6eeee9d3.mp4"
                     className="w-full h-full object-contain"
                     controls
+                    playsInline
+                    preload="auto"
                     onPlay={() => setIsPlaying2(true)}
                     onPause={() => setIsPlaying2(false)}
-                  />
+                    onError={(e) => console.error("Video 2 playback error:", e)}
+                  >
+                    <source src="/assets/aistudio/13441693095823422_6eeee9d3.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
                 </div>
               </div>
 
@@ -641,12 +893,17 @@ export default function App() {
                 <div className="relative bg-black flex items-center justify-center aspect-video">
                   <video
                     ref={videoRef1}
-                    src="/public/assets/aistudio/9d83313b457e02662f39dedbb2195d4c_ffeef8ab.mp4"
                     className="w-full h-full object-contain"
                     controls
+                    playsInline
+                    preload="auto"
                     onPlay={() => setIsPlaying1(true)}
                     onPause={() => setIsPlaying1(false)}
-                  />
+                    onError={(e) => console.error("Video 1 playback error:", e)}
+                  >
+                    <source src="/assets/aistudio/9d83313b457e02662f39dedbb2195d4c_ffeef8ab.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
                 </div>
               </div>
 
