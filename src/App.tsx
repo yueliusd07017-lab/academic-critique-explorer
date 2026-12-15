@@ -27,12 +27,13 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty'>('poverty');
+  const [activeTab, setActiveTab] = useState<'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication'>('fabrication');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
   const [isPlaying3, setIsPlaying3] = useState(false);
   const [isPlaying4, setIsPlaying4] = useState(false);
   const [isPlaying5, setIsPlaying5] = useState(false);
+  const [isPlaying6, setIsPlaying6] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   
@@ -41,6 +42,7 @@ export default function App() {
   const videoRef3 = useRef<HTMLVideoElement>(null);
   const videoRef4 = useRef<HTMLVideoElement>(null);
   const videoRef5 = useRef<HTMLVideoElement>(null);
+  const videoRef6 = useRef<HTMLVideoElement>(null);
 
   const appUrl = typeof window !== 'undefined' ? window.location.origin : "https://ais-dev-rovjy3pgtw2ktw6jbc4in6-799145491163.us-east1.run.app";
 
@@ -123,6 +125,17 @@ export default function App() {
               >
                 <ShieldAlert className="w-4 h-4" />
                 <span>Theoretical Poverty & Pedigree (新 SSRN)</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('fabrication')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'fabrication' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <AlertTriangle className="w-4 h-4" />
+                <span>The Myth of Harmless Data Fabrication (新 Substack)</span>
               </button>
               <button
                 onClick={() => setActiveTab('alchemy')}
@@ -208,6 +221,105 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'fabrication' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            {/* The Myth of Harmless Data Fabrication Essay */}
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                  Substack Scholarly Monograph & Epistemological Critique
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  The Myth of Harmless Data Fabrication: Why Top-Tier Journals Routinely Dismiss Fraud as "Copy-Paste Errors" That Never Affect Conclusions
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Yue Liu (刘跃)
+                </p>
+                <div className="text-xs text-slate-400 space-y-1">
+                  <p>Published on Substack: <a href="https://yueliusd.substack.com/p/the-myth-of-harmless-data-fabrication" target="_blank" rel="noreferrer" className="text-indigo-400 underline">The Myth of Harmless Data Fabrication</a></p>
+                  <p className="font-mono text-slate-500">Academic Critique Hub • Preprints & Institutional Accountability</p>
+                </div>
+              </div>
+
+              {/* Video Player for Fabrication / Corrigenda Analysis */}
+              <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden p-4 space-y-3">
+                <div className="flex items-center justify-between text-xs text-slate-400">
+                  <span className="font-semibold text-rose-400 flex items-center gap-1.5">
+                    <Video className="w-4 h-4" /> 专题视频：顶刊论文数据整理复制错误说得通吗？为什么造假不影响结论？
+                  </span>
+                  <span>Local Media Asset</span>
+                </div>
+                <div className="relative bg-black flex items-center justify-center aspect-video rounded-lg overflow-hidden">
+                  <video
+                    ref={videoRef6}
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="auto"
+                    onPlay={() => setIsPlaying6(true)}
+                    onPause={() => setIsPlaying6(false)}
+                    onError={(e) => console.error("Video 6 playback error:", e)}
+                  >
+                    <source src="/assets/aistudio/13441832071766404_38ca3da8.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+
+              {/* Abstract */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Core Premise & Phenomenon</h2>
+                <p className="text-sm text-slate-300 leading-relaxed italic">
+                  A bizarre phenomenon plagues modern science: when experimental data fabrication or image manipulation is exposed and verified, the offending researchers and journal editors routinely issue a casual "Author Correction" claiming that an assembly or copy-paste error occurred (e.g., mislabeled loading controls or duplicated Western blot bands), while asserting that the error "does not affect the overall conclusions or logic of the paper." This article dissects the profound logical fallacy and institutional complacency behind this standardized boilerplate defense.
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">1. The Three Fundamental Questions of Academic Corrigenda</h3>
+                <p>
+                  When elite journals like <em>Nature</em> publish corrigenda stating that extended data figure panels contained assembly errors or swapped loading controls but that results remain unaltered, three critical questions arise:
+                </p>
+                <ul className="list-decimal pl-6 space-y-3 text-xs md:text-sm text-slate-300">
+                  <li>
+                    <strong>The Nature of Discovery:</strong> Being exposed for fabrication by external whistleblowers following public scrutiny vs. proactively discovering an oversight and requesting correction are fundamentally different ethical and epistemic actions. Treating forced disclosures as benign bookkeeping oversights rewards concealment.
+                  </li>
+                  <li>
+                    <strong>The Unproven Claim of Immunity:</strong> Why fabricated or manipulated data supposedly "does not affect the conclusions and logic" is never scientifically explained or formally proven in the corrigendum. Readers are expected to accept on blind faith that corrupted evidence leaves pristine conclusions untouched.
+                  </li>
+                  <li>
+                    <strong>The Avoidance of Logical Auditing:</strong> When investigatory committees are formed following allegations of data fabrication, they *never* audit the actual logic, hypotheses, or theoretical validity of the paper. They merely search for technical evidence of image splicing or require authors to swap in alternative TIFF files. 
+                  </li>
+                </ul>
+
+                <h3 className="text-xl font-bold text-white pt-4">2. The Parallels in Doctoral Thesis Defenses</h3>
+                <p>
+                  This superficial oversight is not confined to journal editorial boards; it mirrors the bureaucratic rituals of doctoral thesis defenses. Review committees almost never probe deeply into the candidate's core hypotheses, logical foundations, or theoretical conclusions. Instead, experts nitpick superficial formatting, typographical errors, and citation styles—largely because challenging the candidate's core thesis risks confronting the influential faculty adviser presiding over the defense.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">3. The Erosion of Evidentiary Foundation</h3>
+                <p>
+                  Loading controls (such as GAPDH, actin, or tubulin) and experimental figure panels are not decorative illustrations; they are vital calibrators confirming that sample loading is uniform and that observed biological effects are authentic. Asserting that a conclusion still stands when the supporting evidence has been demonstrated to be defective turns empirical science into pure dogma. It rewards a risk-free gamble: if undetected, fraudulent work secures prestige and grants; if caught, authors simply swap substitute figures without penalty.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">4. Conclusion: Restoring Rigor Over Audit Culture</h3>
+                <p>
+                  To restore public trust in peer-reviewed science, journals and regulatory bodies must abandon perfunctory corrigenda. Any instance of verified data manipulation or duplicated figure assembly must trigger mandatory independent re-peer review of the paper's core logic, transparent provenance checks for replacement data, and proportional sanctions for willful distortion rather than shielding fraud under the guise of innocent "copy-paste mistakes."
+                </p>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & Substack Monograph</h4>
+                <ul className="text-xs text-slate-400 space-y-2">
+                  <li>[1] Yue Liu, <em>The Myth of Harmless Data Fabrication</em>, Substack Academic Critique Hub, 2026. <a href="https://yueliusd.substack.com/p/the-myth-of-harmless-data-fabrication" target="_blank" rel="noreferrer" className="text-indigo-400 underline">Read full post</a></li>
+                  <li>[2] Nature Editorial Corrigenda on Figure Assembly and Loading Control Errors (2018–2026).</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
         {activeTab === 'poverty' && (
           <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
             {/* Theoretical Poverty Essay */}
