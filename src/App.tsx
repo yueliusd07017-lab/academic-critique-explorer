@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication'>('fabrication');
+  const [activeTab, setActiveTab] = useState<'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse'>('archive_jmse');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
   const [isPlaying3, setIsPlaying3] = useState(false);
@@ -115,6 +115,17 @@ export default function App() {
 
             {/* Navigation Tabs */}
             <nav className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-sm overflow-x-auto max-w-full">
+              <button
+                onClick={() => setActiveTab('archive_jmse')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'archive_jmse' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <FileText className="w-4 h-4" />
+                <span>JMSE Review Archive & Commentary (新存档)</span>
+              </button>
               <button
                 onClick={() => setActiveTab('poverty')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
@@ -221,6 +232,164 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'archive_jmse' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            {/* JMSE Archive & Commentary Essay */}
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                  Institutional Peer Review Archive & Commentary
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  Defending Dogma in the Face of Mathematical Correction: The JMSE Microwave Absorption Dispute Archive
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Ying Liu, Yue Liu, Michael G. B. Drew, Hexing Li
+                </p>
+                <div className="text-xs text-slate-400 space-y-1">
+                  <p>Archival Record: Journal of Materials Science: Materials in Electronics (JMSE) Submissions (2020–2021)</p>
+                  <p className="font-mono text-indigo-400">
+                    Target Paper: DOI <a href="https://doi.org/10.1007/s10854-020-03721-z" target="_blank" rel="noreferrer" className="underline">10.1007/s10854-020-03721-z</a>
+                  </p>
+                </div>
+              </div>
+
+              {/* Archival Summary Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-2">
+                  <span className="text-xs font-bold text-rose-400 uppercase tracking-wider">Target Critiqued Paper</span>
+                  <h3 className="text-sm font-bold text-white">Sun et al. (JMSE, 2020)</h3>
+                  <p className="text-xs text-slate-300">
+                    <em>Metal–organic framework-derived C/Co/Co3O4 nanocomposites with excellent microwave absorption properties in low frequencies</em>. Relies on reflection loss ($RL$) misuse and quarter-wavelength assumptions.
+                  </p>
+                </div>
+
+                <div className="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-2">
+                  <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider">Submitted Comment Manuscripts</span>
+                  <ul className="text-xs text-slate-300 space-y-1 font-mono">
+                    <li>• JMSE-D-20-04562 (2020)</li>
+                    <li>• JMSE-D-20-04600 (2020) — Rejected by Deputy Editor Prof. Patrick J. McNally</li>
+                    <li>• JMSE-D-21-04067 (2021) — Resubmitted by Ying Liu & Yue Liu</li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Editorial Correspondence Highlights */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Key Review & Editorial Correspondence Highlights</h2>
+                <div className="space-y-3 text-xs md:text-sm text-slate-300">
+                  <p>
+                    <strong>1. Editor-in-Chief Directive (Prof. S. Kasap, Oct 2020):</strong> Requested the removal of the supplementary material featuring Nobel laureate Tasuku Honjo's critique (stating that 90% of CNS views are incorrect and that first-class work often gets rejected), arguing that Nobel laureate statements on good conduct are "motherhood statements" that do not belong in scientific technical rebuttals.
+                  </p>
+                  <p>
+                    <strong>2. Deputy Editor Decision (Prof. Patrick J. McNally, Dec 17, 2020):</strong> Rejected JMSE-D-20-04600, claiming that reviewers found confusions between material and device, upheld the quarter-wavelength model ($t = n\lambda/4$), and asserted that "the Comments and Reply cannot be published in this JMSE journal because they are not correct."
+                  </p>
+                  <p>
+                    <strong>3. Authors' Response & Cover Letter (2021):</strong> Highlighted that rejecting correct mathematical corrections while continuously publishing problematic papers in the same journal illustrates a systemic reluctance to correct foundational errors. To avoid conflicts of interest, Professor Li and Professor Drew withdrew from subsequent filings, leaving Ying Liu and Yue Liu to champion the corrections.
+                  </p>
+                </div>
+              </div>
+
+              {/* Comprehensive English Commentary */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">English Commentary: Why Peer Review Protects Flawed Dogma</h3>
+                <p>
+                  The peer-review trajectory of manuscripts JMSE-D-20-04562, JMSE-D-20-04600, and JMSE-D-21-04067 serves as a textbook case study in institutional resistance to error correction. When independent researchers provide rigorous mathematical derivations proving that reflection loss ($RL$) characterizes transmission devices rather than bulk materials, and that quarter-wavelength peaks follow $\lambda/2$ rather than $\lambda/4$ at high impedances, editorial boards frequently retreat behind anonymous reviewers who defend established formulas regardless of physical dimensions.
+                </p>
+                <p>
+                  It is deeply ironic that editorial boards object to citing Nobel laureate Tasuku Honjo’s warnings about the conservatism of peer review and the fallibility of top journals, while simultaneously refusing to engage with the actual equations presented. By shielding citation-inflated papers from critique, journals transform peer review from an instrument of truth into an apparatus for preserving collective error.
+                </p>
+              </div>
+
+              {/* Rejection Letters & Correspondence Screenshot Evidence Gallery */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">
+                  🔐 Airtight Evidence Chain: Rejection Letters & Editorial Correspondence Screenshots
+                </h2>
+                <p className="text-xs text-slate-300">
+                  Click any screenshot below to zoom in and inspect the original editorial decision letters, reviewer rejections, and editorial directives:
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                  <div 
+                    onClick={() => setSelectedImage("/assets/aistudio/9_ea971663.jpg")}
+                    className="bg-slate-900 border border-slate-800 rounded-xl p-3 cursor-pointer hover:border-rose-500/50 transition space-y-2 group"
+                  >
+                    <div className="relative aspect-[3/4] bg-black rounded-lg overflow-hidden flex items-center justify-center">
+                      <img src="/assets/aistudio/9_ea971663.jpg" alt="Rejection Letter 1" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <ZoomIn className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                    <p className="text-xs font-bold text-slate-200 truncate">Rejection Letter 1: JMSE-D-20-04600 Decision</p>
+                  </div>
+
+                  <div 
+                    onClick={() => setSelectedImage("/assets/aistudio/10_3b26e6e2.jpg")}
+                    className="bg-slate-900 border border-slate-800 rounded-xl p-3 cursor-pointer hover:border-rose-500/50 transition space-y-2 group"
+                  >
+                    <div className="relative aspect-[3/4] bg-black rounded-lg overflow-hidden flex items-center justify-center">
+                      <img src="/assets/aistudio/10_3b26e6e2.jpg" alt="Rejection Letter 2" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <ZoomIn className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                    <p className="text-xs font-bold text-slate-200 truncate">Rejection Letter 2: Editor-in-Chief Directive</p>
+                  </div>
+
+                  <div 
+                    onClick={() => setSelectedImage("/assets/aistudio/11_c3148c7f.jpg")}
+                    className="bg-slate-900 border border-slate-800 rounded-xl p-3 cursor-pointer hover:border-rose-500/50 transition space-y-2 group"
+                  >
+                    <div className="relative aspect-[3/4] bg-black rounded-lg overflow-hidden flex items-center justify-center">
+                      <img src="/assets/aistudio/11_c3148c7f.jpg" alt="Rejection Letter 3" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <ZoomIn className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+                    <p className="text-xs font-bold text-slate-200 truncate">Rejection Letter 3: Scope Rejection & Review</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">Direct Public Online Links to Archived Documents & PDFs</h4>
+                <p className="text-xs text-slate-400">
+                  Click any document below to open and view the original PDF manuscripts, rejection letters, reviewer reports, and editorial board decisions directly in your browser:
+                </p>
+                <ul className="text-xs space-y-2 font-mono">
+                  <li>
+                    📄 <a href="/assets/aistudio/JMSE-D-21-04067_c88b0d59.pdf" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300 underline font-semibold">
+                      Manuscript 3: JMSE-D-21-04067 (Comments Draft & Cover Letter, 2021)
+                    </a>
+                  </li>
+                  <li>
+                    📄 <a href="/assets/aistudio/_JMSE-D-20-04600-COMMENT_REPLY_2020__REVIEW_REPORT_Dec2020_d5c55675.pdf" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300 underline font-semibold">
+                      Review Reports & Editorial Decision (Dec 17, 2020, Deputy Editor Prof. Patrick J. McNally)
+                    </a>
+                  </li>
+                  <li>
+                    📄 <a href="/assets/aistudio/JMSE-D-20-04600_02f2ea05.pdf" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300 underline font-semibold">
+                      Manuscript 2: JMSE-D-20-04600 (Full Manuscript Draft)
+                    </a>
+                  </li>
+                  <li>
+                    📄 <a href="/assets/aistudio/JMSE-D-20-04562_dbafcdf4.pdf" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300 underline font-semibold">
+                      Manuscript 1: JMSE-D-20-04562 (Original Submission & Letter to Editor)
+                    </a>
+                  </li>
+                  <li>
+                    📄 <a href="/assets/aistudio/Sun2020_Article_MetalOrganicFramework-derivedC_d9f0c574.pdf" target="_blank" rel="noreferrer" className="text-rose-400 hover:text-rose-300 underline font-semibold">
+                      Target Critiqued Paper: Sun et al., J. Mater. Sci: Mater. Electron. 31, 11700–11713 (2020)
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
         {activeTab === 'fabrication' && (
           <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
             {/* The Myth of Harmless Data Fabrication Essay */}
