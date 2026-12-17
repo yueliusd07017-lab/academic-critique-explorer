@@ -27,13 +27,15 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse'>('archive_jmse');
+  const [activeTab, setActiveTab] = useState<'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science'>('leftover_science');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
   const [isPlaying3, setIsPlaying3] = useState(false);
   const [isPlaying4, setIsPlaying4] = useState(false);
   const [isPlaying5, setIsPlaying5] = useState(false);
   const [isPlaying6, setIsPlaying6] = useState(false);
+  const [isPlaying7, setIsPlaying7] = useState(false);
+  const [isPlaying8, setIsPlaying8] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   
@@ -43,6 +45,8 @@ export default function App() {
   const videoRef4 = useRef<HTMLVideoElement>(null);
   const videoRef5 = useRef<HTMLVideoElement>(null);
   const videoRef6 = useRef<HTMLVideoElement>(null);
+  const videoRef7 = useRef<HTMLVideoElement>(null);
+  const videoRef8 = useRef<HTMLVideoElement>(null);
 
   const appUrl = typeof window !== 'undefined' ? window.location.origin : "https://ais-dev-rovjy3pgtw2ktw6jbc4in6-799145491163.us-east1.run.app";
 
@@ -115,6 +119,28 @@ export default function App() {
 
             {/* Navigation Tabs */}
             <nav className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-sm overflow-x-auto max-w-full">
+              <button
+                onClick={() => setActiveTab('leftover_science')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'leftover_science' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <ShieldAlert className="w-4 h-4" />
+                <span>How Much Real Science Is Left? (最新评论)</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('ai_audit')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'ai_audit' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <AlertTriangle className="w-4 h-4" />
+                <span>AI Integrity Audits & Nature's Denial (新文章)</span>
+              </button>
               <button
                 onClick={() => setActiveTab('archive_jmse')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
@@ -232,6 +258,223 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'leftover_science' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            {/* How Much Real Science Is Left Essay */}
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/25">
+                  Scholarly Monograph & Institutional Omertà Critique
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  How Much Real Science Is Left in Modern Academia? Random Numbers, Excel Formula Fabrication, Institutional Omertà, and Nature's "Isolated Case" Delusion
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Yue Liu (刘跃)
+                </p>
+                <div className="text-xs text-slate-400 space-y-1">
+                  <p>Published: December 2026</p>
+                  <p className="font-mono text-indigo-400">
+                    Topics: Random Data Generation • Institutional Silence • Simine Vazire & Tasuku Honjo Critiques • Cargo Cult Science
+                  </p>
+                </div>
+              </div>
+
+              {/* Video Player */}
+              <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden p-4 space-y-3">
+                <div className="flex items-center justify-between text-xs text-slate-400">
+                  <span className="font-semibold text-rose-400 flex items-center gap-1.5">
+                    <Video className="w-4 h-4" /> 专题视频：现代科学界还剩下多少科学？随机数与Excel公式造假背后的学术沉默与黑暗
+                  </span>
+                  <span>Local Media Asset</span>
+                </div>
+                <div className="relative bg-black flex items-center justify-center aspect-video rounded-lg overflow-hidden">
+                  <video
+                    ref={videoRef8}
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="auto"
+                    onPlay={() => setIsPlaying8(true)}
+                    onPause={() => setIsPlaying8(false)}
+                    onError={(e) => console.error("Video 8 playback error:", e)}
+                  >
+                    <source src="/assets/aistudio/13441957787231105_2723e421.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+
+              {/* Abstract */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Core Monograph Premise</h2>
+                <p className="text-sm text-slate-300 leading-relaxed italic">
+                  When random numbers and Excel formulas generate experimental data, blatant scientific fabrication becomes a public joke. Yet, platforms like PubPeer censor these corrections while Nature continues to dismiss systemic fraud as "isolated cases." Most strikingly, insiders remain silent; fraud is almost exclusively exposed by outsiders. When advisers warn young researchers that publishing criticisms has "crossed a line," and when editors reject mathematical corrections claiming that "every research is relatively correct or wrong according to the era," we are forced to ask: Does over 95% of SCI literature consist of garbage, and is the entire modern academic establishment practicing cargo cult science?
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">1. The Spectacle of Random-Number and Excel Fabrication</h3>
+                <p>
+                  We have reached an absurd historical juncture in contemporary science where generating experimental data via Excel spreadsheet formulas or pseudo-random number scripts is no longer hidden—it is practiced with brazen impunity. When these fabrications are exposed, the perpetrators become a laughingstock to anyone with basic quantitative literacy.
+                </p>
+                <p>
+                  Yet, the institutional reaction is not reform, but censorship. Post-publication peer review platforms like PubPeer routinely refuse and hide comments exposing these absurdities, while elite flagships like <em>Nature</em> issue perfunctory corrections claiming that data anomalies are merely "isolated cases" that do not affect overarching conclusions.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">2. The Anatomy of Academic Omertà: Why Insiders Stay Silent</h3>
+                <p>
+                  The most telling pathology of modern academia is the wall of silence maintained by insiders. Massive fraudulent literature rings persist for decades without a single internal colleague speaking out. As noted during major scandals:
+                </p>
+                <blockquote className="border-l-4 border-rose-500 pl-4 py-2 italic text-slate-400 my-4 bg-slate-950/50 rounded-r-lg">
+                  "Some scientists wondered how a questionable line of research persisted for so long… experts were just too timid to take a stand." (<em>New York Times</em> on Harvard cardiologist scandal, 2018).
+                </blockquote>
+                <p>
+                  Timidity masquerades as collegiality. When error detectors attempt to publish valid scientific criticisms, they are suppressed. As Simine Vazire documented in <em>Nature</em> (2020), young researchers are explicitly warned by their senior advisers that publishing peer-to-peer criticisms has <em>"crossed a line, and you should never do it again."</em>
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">3. The Absurd Pretexts of Editorial Gatekeepers</h3>
+                <p>
+                  When mathematically rigorous corrections are submitted to journals to overturn flawed theories (such as transmission-line and microwave absorption misconceptions), editorial boards resort to Kafkaesque evasions:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 text-xs md:text-sm text-slate-300">
+                  <li>
+                    <em>"While you are demanding that journal papers are wrong, a thorough case study is required... every research is relatively correct or wrong according to the era."</em> (Relativizing blatant falsehood into historical eras).
+                  </li>
+                  <li>
+                    When Nobel laureate Tasuku Honjo stated that 90% of views published in top magazines like CNS are wrong, editorial reviewers dismiss it: <em>"This is more of an exaggeration than a scientific statement... an exaggerated formulation to alert young researchers that they should not blindly follow superstition."</em>
+                  </li>
+                </ul>
+
+                <h3 className="text-xl font-bold text-white pt-4">4. Conclusion: Living in the Dark Ages of Cargo Cult Science</h3>
+                <p>
+                  When fraud is uncovered by outsiders while insiders enforce omertà; when random number generators produce high-impact publications; when reviewers protect garbage under the guise of historical relativism—does this not confirm the sobering reality? 
+                </p>
+                <p>
+                  Over 95% of SCI papers are statistical and methodological garbage. The modern academic establishment is not an engine of truth; it is a massive, self-serving enterprise of **cargo cult science**. We are living through the darkest, most bureaucratic era in the history of human scientific inquiry.
+                </p>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & Archival Sources</h4>
+                <ul className="text-xs text-slate-400 space-y-2">
+                  <li>[1] New York Times, <em>Harvard calls for retraction of dozens of studies by noted cardiologist</em> (Oct 16, 2018).</li>
+                  <li>[2] Simine Vazire, <em>A toast to the error detectors</em>, Nature 577 (2020) 9.</li>
+                  <li>[3] Peer review editorial feedback and correspondence archives (2020–2026).</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
+        {activeTab === 'ai_audit' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            {/* AI Integrity Audits Essay */}
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/25">
+                  Scholarly Monograph & AI Audit Commentary
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  The Illusion of Isolated Exceptions: When AI Exposes Random Number Generators as Experimental Data in Top Journals and Nature's Defensive Denial
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Yue Liu (刘跃)
+                </p>
+                <div className="text-xs text-slate-400 space-y-1">
+                  <p>Published: December 2026</p>
+                  <p className="font-mono text-indigo-400">
+                    Topic: Blacklight AI Integrity Screening • Nobel Laureate David Baker Apology • The Dark Reality of Academic Fraud
+                  </p>
+                </div>
+              </div>
+
+              {/* Video Player for AI Audits & Nature's Denial */}
+              <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden p-4 space-y-3">
+                <div className="flex items-center justify-between text-xs text-slate-400">
+                  <span className="font-semibold text-rose-400 flex items-center gap-1.5">
+                    <Video className="w-4 h-4" /> 专题视频：论文实验数据竟是随机生成的？AI揪出500篇论文，诺奖得主公开致歉，Nature却仍称个案
+                  </span>
+                  <span>Local Media Asset</span>
+                </div>
+                <div className="relative bg-black flex items-center justify-center aspect-video rounded-lg overflow-hidden">
+                  <video
+                    ref={videoRef7}
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="auto"
+                    onPlay={() => setIsPlaying7(true)}
+                    onPause={() => setIsPlaying7(false)}
+                    onError={(e) => console.error("Video 7 playback error:", e)}
+                  >
+                    <source src="/assets/aistudio/13441957827120585_2784ce97.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+
+              {/* Abstract */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Core Argument & Phenomenon</h2>
+                <p className="text-sm text-slate-300 leading-relaxed italic">
+                  When automated AI screening by scientific integrity company Blacklight scanned over 1 million papers and exposed more than 500 published scientific studies where reported experimental data matched random number generator outputs (such as Python NumPy random seeds), even 2024 Nobel laureate David Baker’s Nature paper faced scrutiny and a public apology. Yet, elite journals like Nature continue their defensive denial, framing systemic pseudo-science and fabricated numbers as mere "isolated individual cases" or inadvertent assembly errors. This article exposes how dark modern academic publishing has become under the reign of metric worship.
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">1. Blacklight’s AI Screen: When Random Numbers Masquerade as Science</h3>
+                <p>
+                  On December 10, 2026, scientific integrity firm <strong>Blacklight</strong> released the results of an unprecedented AI audit screening over 1 million biomedical and physical science papers. The findings sent shockwaves through the global research community: over 500 published papers contained quantitative experimental data that matched the exact mathematical properties of pseudorandom number generators.
+                </p>
+                <p>
+                  In several instances, electron microscope particle sizing distributions and athlete oxygen consumption data could be precisely reproduced down to 14 decimal places using simple Python script seeds (e.g., `np.random.seed(42)`). When experimental measurements—the bedrock of empirical science—are mathematically proven to be computer-generated noise, we are no longer looking at honest experimental error; we are witnessing industrial-scale fabrication.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">2. The Fall of Elites: Nobel Laureate David Baker’s Public Apology</h3>
+                <p>
+                  The crisis reached the highest echelons of the scientific establishment when 2024 Nobel laureate in Chemistry **David Baker** found his 2026 <em>Nature</em> paper (concerning de novo design of quasimetric two-component protein cages) flagged by AI auditors. Out of roughly 450 data points in the study, electron microscopy measurements were shown to align suspiciously with random number generator models.
+                </p>
+                <p>
+                  Two days later, David Baker issued a public apology acknowledging abnormal data distributions and announcing a comprehensive institutional investigation. While Baker’s willingness to face scrutiny stands in contrast to many unrepentant fraudsters, the fact that a Nobel laureate’s top-tier publication harbors random-number data artifacts underscores how thoroughly systemic the crisis of rigor has become.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">3. Nature’s Defensive Denial: The Myth of the "Isolated Case"</h3>
+                <p>
+                  Even more alarming than the prevalence of fabricated data is the institutional reaction of elite publishing cartels. When hundreds of papers are exposed by AI screening, journals like <em>Nature</em> and institutional PR departments immediately retreat behind standard defensive talking points:
+                </p>
+                <blockquote className="border-l-4 border-rose-500 pl-4 py-2 italic text-slate-400 my-4 bg-slate-950/50 rounded-r-lg">
+                  "This is an isolated anomaly. Our rigorous peer-review standards remain robust, and data abnormalities do not invalidate the overarching conclusions."
+                </blockquote>
+                <p>
+                  To dismiss hundreds of AI-verified random-number fabrication cases as "isolated exceptions" is intellectually dishonest. When random number generation produces publishable results in top-tier journals, it proves that the peer-review filter is not screening for empirical truth, but for conformity to expected statistical narratives.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">4. Conclusion: The Darkness of Modern Metric-Driven Academia</h3>
+                <p>
+                  How dark has the scientific world become? When researchers are incentivized entirely by citation counts, grant totals, and CNS publication tallies, the temptation to bypass tedious, expensive laboratory experiments in favor of algorithmic fabrication becomes overwhelming. 
+                </p>
+                <p>
+                  AI screening has torn away the cosmetic facade of modern scientific publishing. Until elite journals stop shielding systemic corruption under the comforting illusion of "isolated cases," academic publishing will remain a high-tech alchemy factory producing institutional fiction rather than truth.
+                </p>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & Investigation Sources</h4>
+                <ul className="text-xs text-slate-400 space-y-2">
+                  <li>[1] Blacklight Scientific Integrity Audit, <em>Hundreds of papers report randomly generated numbers as data</em>, Dec 2026.</li>
+                  <li>[2] David Baker et al., <em>De novo design of quasimetric two-component protein cages</em>, Nature 655, 251–258 (2026); Author Apology and Investigation Announcement.</li>
+                  <li>[3] Yue Liu, <em>The Illusion of Isolated Exceptions: AI Audits and Journalistic Complacency</em>, 2026.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
         {activeTab === 'archive_jmse' && (
           <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
             {/* JMSE Archive & Commentary Essay */}
