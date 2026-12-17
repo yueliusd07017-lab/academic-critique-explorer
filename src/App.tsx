@@ -303,84 +303,110 @@ export default function App() {
               {/* Rejection Letters & Correspondence Screenshot Evidence Gallery */}
               <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
                 <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">
-                  🔐 Airtight Evidence Chain: Rejection Letters & Editorial Correspondence Screenshots (JMSE & JMSC)
+                  🔐 Airtight Evidence Chain: Complete Rejection Letters & Review Screenshots (JMSE & JMSC)
                 </h2>
                 <p className="text-xs text-slate-300">
-                  Click any screenshot below to zoom in and inspect the original editorial decision letters, reviewer rejections, and editorial directives:
+                  Click any screenshot below to zoom in and inspect the original editorial decision letters, reviewer rejections, and correspondence directives:
                 </p>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3 pt-2">
                   <div 
                     onClick={() => setSelectedImage("/assets/aistudio/9_ea971663.jpg")}
-                    className="bg-slate-900 border border-slate-800 rounded-xl p-3 cursor-pointer hover:border-rose-500/50 transition space-y-2 group"
+                    className="bg-slate-900 border border-slate-800 rounded-xl p-2.5 cursor-pointer hover:border-rose-500/50 transition space-y-2 group"
                   >
                     <div className="relative aspect-[3/4] bg-black rounded-lg overflow-hidden flex items-center justify-center">
-                      <img src="/assets/aistudio/9_ea971663.jpg" alt="JMSE Rejection 1" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                      <img src="/assets/aistudio/9_ea971663.jpg" alt="JMSE Decision Letter" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                        <ZoomIn className="w-6 h-6 text-white" />
+                        <ZoomIn className="w-5 h-5 text-white" />
                       </div>
                     </div>
-                    <p className="text-xs font-bold text-slate-200 truncate">JMSE Rejection 1: JMSE-D-20-04600 Decision</p>
+                    <p className="text-[11px] font-bold text-slate-200 truncate">JMSE Decision (Dec 2020)</p>
+                  </div>
+
+                  <div 
+                    onClick={() => setSelectedImage("/assets/aistudio/10_3b26e6e2.jpg")}
+                    className="bg-slate-900 border border-slate-800 rounded-xl p-2.5 cursor-pointer hover:border-rose-500/50 transition space-y-2 group"
+                  >
+                    <div className="relative aspect-[3/4] bg-black rounded-lg overflow-hidden flex items-center justify-center">
+                      <img src="/assets/aistudio/10_3b26e6e2.jpg" alt="Editor Directive" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <ZoomIn className="w-5 h-5 text-white" />
+                      </div>
+                    </div>
+                    <p className="text-[11px] font-bold text-slate-200 truncate">Editor Directive (Oct 2020)</p>
+                  </div>
+
+                  <div 
+                    onClick={() => setSelectedImage("/assets/aistudio/11_c3148c7f.jpg")}
+                    className="bg-slate-900 border border-slate-800 rounded-xl p-2.5 cursor-pointer hover:border-rose-500/50 transition space-y-2 group"
+                  >
+                    <div className="relative aspect-[3/4] bg-black rounded-lg overflow-hidden flex items-center justify-center">
+                      <img src="/assets/aistudio/11_c3148c7f.jpg" alt="Scope Rejection & Review" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <ZoomIn className="w-5 h-5 text-white" />
+                      </div>
+                    </div>
+                    <p className="text-[11px] font-bold text-slate-200 truncate">Scope Rejection & Review</p>
                   </div>
 
                   <div 
                     onClick={() => setSelectedImage("/assets/aistudio/13_490171c0.jpg")}
-                    className="bg-slate-900 border border-slate-800 rounded-xl p-3 cursor-pointer hover:border-rose-500/50 transition space-y-2 group"
+                    className="bg-slate-900 border border-slate-800 rounded-xl p-2.5 cursor-pointer hover:border-rose-500/50 transition space-y-2 group"
                   >
                     <div className="relative aspect-[3/4] bg-black rounded-lg overflow-hidden flex items-center justify-center">
                       <img src="/assets/aistudio/13_490171c0.jpg" alt="JMSC Rejection Letter" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                        <ZoomIn className="w-6 h-6 text-white" />
+                        <ZoomIn className="w-5 h-5 text-white" />
                       </div>
                     </div>
-                    <p className="text-xs font-bold text-slate-200 truncate">JMSC Rejection: Editor C. Barry Carter (Oct 2020)</p>
+                    <p className="text-[11px] font-bold text-slate-200 truncate">JMSC Rejection (C. Barry Carter)</p>
                   </div>
 
                   <div 
                     onClick={() => setSelectedImage("/assets/aistudio/14_bab108cd.jpg")}
-                    className="bg-slate-900 border border-slate-800 rounded-xl p-3 cursor-pointer hover:border-rose-500/50 transition space-y-2 group"
+                    className="bg-slate-900 border border-slate-800 rounded-xl p-2.5 cursor-pointer hover:border-rose-500/50 transition space-y-2 group"
                   >
                     <div className="relative aspect-[3/4] bg-black rounded-lg overflow-hidden flex items-center justify-center">
                       <img src="/assets/aistudio/14_bab108cd.jpg" alt="JMSC Submissions List" className="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                        <ZoomIn className="w-6 h-6 text-white" />
+                        <ZoomIn className="w-5 h-5 text-white" />
                       </div>
                     </div>
-                    <p className="text-xs font-bold text-slate-200 truncate">JMSC Editorial Manager Submissions History</p>
+                    <p className="text-[11px] font-bold text-slate-200 truncate">JMSC Submissions History</p>
                   </div>
                 </div>
               </div>
 
               {/* References */}
               <div className="border-t border-slate-800 pt-6 space-y-3">
-                <h4 className="text-sm font-bold text-white uppercase tracking-wider">Direct Public Online Links to Archived Documents & PDFs (JMSE & JMSC)</h4>
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">Direct Public Online Links to Your Personal Correction Manuscripts & Review Reports</h4>
                 <p className="text-xs text-slate-400">
-                  Click any document below to open and view the original PDF correction manuscripts, target papers, rejection letters, and editorial decisions directly in your browser:
+                  Click any document below to open and view your original submitted correction manuscripts and editorial review reports directly in your browser:
                 </p>
                 <ul className="text-xs space-y-2 font-mono">
                   <li>
                     📄 <a href="/assets/aistudio/JMSC-D-20-08245_43a27dce.pdf" target="_blank" rel="noreferrer" className="text-emerald-400 hover:text-emerald-300 underline font-semibold">
-                      JMSC Correction Manuscript: JMSC-D-20-08245 (Comments to Sun et al., J. Mater. Sci. 2020)
+                      1. JMSC Correction Manuscript: JMSC-D-20-08245 (Comments to Sun et al., J. Mater. Sci. 2020)
                     </a>
                   </li>
                   <li>
-                    📄 <a href="/assets/aistudio/Sun2020_Article_MetalOrganicFramework-basedFeC_bae1cfa6.pdf" target="_blank" rel="noreferrer" className="text-rose-400 hover:text-rose-300 underline font-semibold">
-                      JMSC Target Critiqued Paper: Sun et al., J. Mater. Sci. 55, 7304–7320 (2020)
+                    📄 <a href="/assets/aistudio/JMSE-D-20-04562_dbafcdf4.pdf" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300 underline font-semibold">
+                      2. JMSE Manuscript 1: JMSE-D-20-04562 (Original Submission & Letter to Editor)
                     </a>
                   </li>
                   <li>
-                    📄 <a href="/assets/aistudio/JMSE-D-21-04067_c88b0d59.pdf" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300 underline font-semibold">
-                      JMSE Manuscript 3: JMSE-D-21-04067 (Comments Draft & Cover Letter, 2021)
+                    📄 <a href="/assets/aistudio/JMSE-D-20-04600_02f2ea05.pdf" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300 underline font-semibold">
+                      3. JMSE Manuscript 2: JMSE-D-20-04600 (Full Manuscript Draft & Rebuttal)
                     </a>
                   </li>
                   <li>
                     📄 <a href="/assets/aistudio/_JMSE-D-20-04600-COMMENT_REPLY_2020__REVIEW_REPORT_Dec2020_d5c55675.pdf" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300 underline font-semibold">
-                      JMSE Review Reports & Editorial Decision (Dec 17, 2020, Deputy Editor Prof. Patrick J. McNally)
+                      4. JMSE Review Reports & Editorial Decision (Dec 17, 2020, Deputy Editor Prof. Patrick J. McNally)
                     </a>
                   </li>
                   <li>
-                    📄 <a href="/assets/aistudio/Sun2020_Article_MetalOrganicFramework-derivedC_d9f0c574.pdf" target="_blank" rel="noreferrer" className="text-rose-400 hover:text-rose-300 underline font-semibold">
-                      JMSE Target Critiqued Paper: Sun et al., J. Mater. Sci: Mater. Electron. 31, 11700–11713 (2020)
+                    📄 <a href="/assets/aistudio/JMSE-D-21-04067_c88b0d59.pdf" target="_blank" rel="noreferrer" className="text-indigo-400 hover:text-indigo-300 underline font-semibold">
+                      5. JMSE Manuscript 3: JMSE-D-21-04067 (Comments Draft & Cover Letter, 2021)
                     </a>
                   </li>
                 </ul>
