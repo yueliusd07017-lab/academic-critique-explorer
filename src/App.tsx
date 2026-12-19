@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science'>('leftover_science');
+  const [activeTab, setActiveTab] = useState<'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('tragedy_whistleblowers');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
   const [isPlaying3, setIsPlaying3] = useState(false);
@@ -36,6 +36,10 @@ export default function App() {
   const [isPlaying6, setIsPlaying6] = useState(false);
   const [isPlaying7, setIsPlaying7] = useState(false);
   const [isPlaying8, setIsPlaying8] = useState(false);
+  const [isPlaying9, setIsPlaying9] = useState(false);
+  const [isPlaying10, setIsPlaying10] = useState(false);
+  const [isPlaying11, setIsPlaying11] = useState(false);
+  const [isPlaying12, setIsPlaying12] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   
@@ -47,6 +51,10 @@ export default function App() {
   const videoRef6 = useRef<HTMLVideoElement>(null);
   const videoRef7 = useRef<HTMLVideoElement>(null);
   const videoRef8 = useRef<HTMLVideoElement>(null);
+  const videoRef9 = useRef<HTMLVideoElement>(null);
+  const videoRef10 = useRef<HTMLVideoElement>(null);
+  const videoRef11 = useRef<HTMLVideoElement>(null);
+  const videoRef12 = useRef<HTMLVideoElement>(null);
 
   const appUrl = typeof window !== 'undefined' ? window.location.origin : "https://ais-dev-rovjy3pgtw2ktw6jbc4in6-799145491163.us-east1.run.app";
 
@@ -119,6 +127,61 @@ export default function App() {
 
             {/* Navigation Tabs */}
             <nav className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-sm overflow-x-auto max-w-full">
+              <button
+                onClick={() => setActiveTab('absurd_theater')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'absurd_theater' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <ShieldAlert className="w-4 h-4" />
+                <span>The Absurd Theater of Peer Review (最新专论)</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('tragedy_whistleblowers')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'tragedy_whistleblowers' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <AlertTriangle className="w-4 h-4" />
+                <span>Tragedies & Whistleblowers (束星北、张益唐与朱跃军事件)</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('makeshift_troupe')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'makeshift_troupe' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <Layers className="w-4 h-4" />
+                <span>The Academic Makeshift Troupe (学术江湖与草台班子)</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('integrity_fabrication')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'integrity_fabrication' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <ShieldAlert className="w-4 h-4" />
+                <span>Integrity & Fabrication Paradox (造假与人格操守)</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('positive_energy')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'positive_energy' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>Positive Energy Narratives & Sugarcoating (新评论)</span>
+              </button>
               <button
                 onClick={() => setActiveTab('leftover_science')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
@@ -258,6 +321,505 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'integrity_fabrication' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            {/* Integrity & Fabrication Paradox Monograph */}
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/25">
+                  Scholarly Monograph & Integrity Commentary
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  The Paradox of Fabrication and Grand Publicity: When Hard Work Serves Deception, Top-Tier Retractions, and the Ultimate Test of True Integrity
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Yue Liu (刘跃)
+                </p>
+                <div className="text-xs text-slate-400 space-y-1">
+                  <p>Published: December 2026</p>
+                  <p className="font-mono text-indigo-400">
+                    Topics: The Fabrication-Publicity Paradox • AER Retractions & Archival Detection • Warren Buffett on Integrity • Graduation Pressures & Moral Choice
+                  </p>
+                </div>
+              </div>
+
+              {/* Video Player */}
+              <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden p-4 space-y-3">
+                <div className="flex items-center justify-between text-xs text-slate-400">
+                  <span className="font-semibold text-rose-400 flex items-center gap-1.5">
+                    <Video className="w-4 h-4" /> 专题视频：学术造假大瓜与人格操守（从AER撤稿事件到 Warren Buffett 的 Integrity 真谛）
+                  </span>
+                  <span>Local Media Asset</span>
+                </div>
+                <div className="relative bg-black flex items-center justify-center aspect-video rounded-lg overflow-hidden">
+                  <video
+                    ref={videoRef12}
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="auto"
+                    onPlay={() => setIsPlaying12(true)}
+                    onPause={() => setIsPlaying12(false)}
+                    onError={(e) => console.error("Video 12 playback error:", e)}
+                  >
+                    <source src="/assets/aistudio/13442177285966354_756c7d8c.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+
+              {/* Abstract */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Core Monograph Premise</h2>
+                <p className="text-sm text-slate-300 leading-relaxed italic">
+                  How much fabrication exists in modern academia? To graduate or publish in top journals, researchers first design a seemingly reasonable conclusion, then fabricate data to support it. In a modern scientific world where 95% of top journal articles are garbage, authors craft the narrative that "fabrication is merely an isolated case," then cleverly manufacture data to support that comforting conclusion because it fits mainstream institutional narratives and gets published effortlessly. This article examines the paradox of fabrication and grand publicity, recent top-tier retractions (such as Michela Giorcelli's AER paper exposed by modern curly quotes and fonts in historical archives), and the true meaning of Integrity (人格操守) when facing graduation pressure.
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">1. The Fabrication-Publicity Paradox</h3>
+                <p>
+                  In contemporary academia, researchers often reverse the scientific method: they design a predetermined conclusion required for graduation or top-tier publication, and then fabricate or massage data to "confirm" it. 
+                </p>
+                <p>
+                  When the entire system operates as cargo cult science, institutional PR departments package diligent, hard-working deception into uplifting stories of research perseverance. Modern academia is fundamentally a dark enterprise, yet it manufactures data to support the conclusion that "modern science is bright and progressive"—precisely what mainstream editorial boards love to publish.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">2. Top-Tier Economic Retractions: The Giorcelli AER Case</h3>
+                <p>
+                  The illusion of infallible peer review was shattered when top economic journal <em>American Economic Review</em> (AER) officially retracted UCLA Professor Michela Giorcelli's 2019 paper on Marshall Plan management transfers. 
+                </p>
+                <p>
+                  When Davide Cantoni of Munich University inspected the historical Italian archives, he discovered glaring anomalies: 1,275 alleged managers were actually fewer than 400 workers; geographical distributions were violated; and 1950s archival typed files contained modern curly quotes and 2001 computer fonts. Even Nobel laureates like Daron Acemoglu have faced prolonged scrutiny over historical settler mortality data. Fabrication spans from junior PhDs to Nobel prize winners.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">3. The True Test of Integrity (人格操守)</h3>
+                <p>
+                  Doing rigorous research is arduous. When a PhD student spends three years collecting data only to find results contradicting their hypothesis—threatening on-time graduation—the temptation to tweak numbers or omit inconvenient samples becomes overwhelming.
+                </p>
+                <p>
+                  As Warren Buffett famously observed: <em>"We've never succeeded in making a good deal with a bad person."</em> True integrity (Integrity) is revealed precisely when you must pay a heavy price—facing career setbacks or graduation delays—yet refuse to compromise. Integrity is binary: it is 0 or 1.
+                </p>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & Archival Notes</h4>
+                <ul className="text-xs text-slate-400 space-y-2">
+                  <li>[1] Michela Giorcelli, AER Retraction Case & Davide Cantoni Archival Audit (2026).</li>
+                  <li>[2] Daron Acemoglu et al., <em>The Colonial Origins of Comparative Development</em>, AER (2001) & Subsequent Debates.</li>
+                  <li>[3] Yue Liu, <em>The Paradox of Fabrication and Grand Publicity in Modern Science</em>, 2026.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
+        {activeTab === 'makeshift_troupe' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            {/* The Academic Makeshift Troupe Monograph */}
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/25">
+                  Scholarly Monograph & Sociological Critique of Academia
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  The Academic Makeshift Troupe, Sect Leaders, and the Power Asymmetry of Truth: Why Modern Science Protected Sectarian Authority and Silenced Disruptive Innovation
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Yue Liu (刘跃)
+                </p>
+                <div className="text-xs text-slate-400 space-y-1">
+                  <p>Published: December 2026</p>
+                  <p className="font-mono text-indigo-400">
+                    Topics: The Jianghu & Sect Leaders • Academia as a Makeshift Troupe (草台班子) • SSRN Preprints on Error & Necessity • Power Asymmetry & Whistleblower Defense
+                  </p>
+                </div>
+              </div>
+
+              {/* Video Player */}
+              <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden p-4 space-y-3">
+                <div className="flex items-center justify-between text-xs text-slate-400">
+                  <span className="font-semibold text-rose-400 flex items-center gap-1.5">
+                    <Video className="w-4 h-4" /> 专题视频：当今学术圈既得利益者的自我美化与“草台班子”现象的反思
+                  </span>
+                  <span>Local Media Asset</span>
+                </div>
+                <div className="relative bg-black flex items-center justify-center aspect-video rounded-lg overflow-hidden">
+                  <video
+                    ref={videoRef11}
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="auto"
+                    onPlay={() => setIsPlaying11(true)}
+                    onPause={() => setIsPlaying11(false)}
+                    onError={(e) => console.error("Video 11 playback error:", e)}
+                  >
+                    <source src="/assets/aistudio/13442119770484975_d0c2d771.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+
+              {/* Abstract */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Core Monograph Premise</h2>
+                <p className="text-sm text-slate-300 leading-relaxed italic">
+                  In an open society, the power of the strong must be limited while protecting the weak. A dark society is ruled by the law of the jungle where the strong prey on the weak. Yet modern science protects mainstream authorities and suppresses minority viewpoints. Major scientific progress is driven by minorities subverting mainstream views. Peer review and SCI impact factors act as chains protecting mainstream authority and drowning out true innovation. Citing Prof. Yang Feng's critique of academia as a "makeshift troupe" (草台班子), Shanghai and national stem cell scandals, and Yue Liu's SSRN preprints on the necessity of error, this essay exposes the martial arts world ("Jianghu") of modern science.
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">1. The Power Asymmetry of Truth: Strong vs. Weak in an Open Society</h3>
+                <p>
+                  An open society must limit the power of the strong and protect the weak. A dark society is characterized by the law of the jungle, where powerful elites crush dissent with impunity. Yet, contemporary science operates as a bastion of sectarian privilege. 
+                </p>
+                <p>
+                  While major scientific advancements are invariably forged by minority thinkers subverting prevailing dogma, modern peer review and SCI impact factors function as administrative chains designed to protect mainstream authorities. When gatekeepers dismiss minority views by arguing that "most minority opinions are wrong," they conflate statistical frequency with epistemological truth. Greater risks yield greater rewards; science can endure errors, but it cannot survive the systemic suppression of disruptive innovation.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">2. The Martial Arts World ("Jianghu") and Academic Sect Leaders</h3>
+                <p>
+                  As reported by <em>Science and Technology Daily</em> (October 18, 2018) during the stem cell scandal:
+                </p>
+                <blockquote className="border-l-4 border-rose-500 pl-4 py-2 italic text-slate-400 my-4 bg-slate-950/50 rounded-r-lg">
+                  "In a certain sense, the academic community resembles a faction-ridden 'martial arts world,' where academic authorities wield power akin to 'sect leaders,' and ordinary scholars lack the strength to challenge their viewpoints. As the number of erroneous papers increases and more researchers follow the trend, everyone becomes a beneficiary, tacitly allowing incorrect viewpoints to propagate."
+                </blockquote>
+                <p>
+                  When elite authorities fabricate data, journals permit cosmetic corrections claiming conclusions remain unaffected. Yet when whistleblowers expose them, platforms like PubPeer censor criticisms, labeling undergraduate-level errors as "defamation of authority."
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">3. Academia as a "Makeshift Troupe" (草台班子): Prof. Yang Feng's Critique</h3>
+                <p>
+                  Reflecting on the sociological reality of modern scholarship, Shanghai Jiao Tong University Professor Yang Feng noted:
+                </p>
+                <blockquote className="border-l-4 border-rose-500 pl-4 py-2 italic text-slate-400 my-4 bg-slate-950/50 rounded-r-lg">
+                  "If academia is a Jianghu, there are swindlers; if academia is a makeshift troupe, there are charlatans... Walking inside, I discovered academia is merely a vanity fair, a theatrical performance directed by a minority and performed by the majority, where participants are intoxicated by self-glorification."
+                </blockquote>
+                <p>
+                  This self-glorification and circle maintenance explains why mainstream academia fears criticism. If mainstream papers were not 95% statistical garbage, if cargo cult science were not rampant, why would authorities fear unvarnished critique? Only those sitting on fabricated foundations fear exposure.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">4. Key Theoretical Contributions by Yue Liu</h3>
+                <ul className="list-disc pl-6 space-y-2 text-xs md:text-sm text-slate-300">
+                  <li>
+                    <em>The Inevitability and Necessity of Error in Scientific Publishing</em> (SSRN 5491906): Demonstrates why publishing incorrect articles is not catastrophic in a self-correcting scientific framework.
+                  </li>
+                  <li>
+                    <em>The Necessity of Error: Why Mistakes Are Essential Nutrients</em> (SSRN 5744422): Establishes that error is the natural precursor to true paradigm shifts.
+                  </li>
+                  <li>
+                    <em>Balancing Transparency and Data Protection in Academic Publishing</em> (Preprints.org 202508.1193) & <em>Conflict of Interest in Academic Publishing</em> (SSRN 5470606): Exposes how privacy laws and conflict-of-interest rules are weaponized to suppress editorial review disclosures.
+                  </li>
+                </ul>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & SSRN Preprints</h4>
+                <ul className="text-xs text-slate-400 space-y-2">
+                  <li>[1] Yue Liu, <em>The Inevitability and Necessity of Error in Scientific Publishing</em>, SSRN: 5491906.</li>
+                  <li>[2] Yue Liu, <em>The Necessity of Error: Why Mistakes Are Essential Nutrients</em>, SSRN: 5744422.</li>
+                  <li>[3] Science and Technology Daily, <em>Deception Spanning Over a Decade: Academic 'Masters' Fall from Grace</em> (Oct 18, 2018).</li>
+                  <li>[4] Prof. Yang Feng, Shanghai Jiao Tong University, <em>The Academic Makeshift Troupe Critique</em> (2025–2026).</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
+        {activeTab === 'tragedy_whistleblowers' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/25">
+                  Scholarly Monograph & Historical Critique
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  Tragedies of Independent Minds & The Censorship of Truth: Shu Xingbei, Subway Dishwasher Yitang Zhang, and the Total Suppression of the Zhu Yuejun Whistleblowing Incident
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Yue Liu (刘跃)
+                </p>
+                <div className="text-xs text-slate-400 space-y-1">
+                  <p>Published: December 2026</p>
+                  <p className="font-mono text-indigo-400">
+                    Topics: Shu Xingbei's Ostracization • Yitang Zhang's Subway Dishwashing • Zhu Yuejun Whistleblowing Suppression • Institutional Omertà
+                  </p>
+                </div>
+              </div>
+
+              {/* Abstract */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Core Monograph Premise</h2>
+                <p className="text-sm text-slate-300 leading-relaxed italic">
+                  How does the mainstream scientific establishment treat genuine independent geniuses like theoretical physics pioneer Shu Xingbei, or self-taught mathematical trailblazer Yitang Zhang who washed dishes at a Subway fast-food restaurant while solving prime number gaps? While institutional elites consume massive grant budgets to manufacture metric-compliant garbage papers, solitary thinkers are marginalized, ostracized, or ignored. Furthermore, when genuine whistleblowers attempt to expose corruption and misconduct—such as the Zhu Yuejun incident—their revelations are met with complete internet-wide censorship and suppression. This article documents how academic establishments systematically silence truth-tellers while protecting institutional power.
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">1. Shu Xingbei: The Tragic Marginalization of an Unyielding Pioneer</h3>
+                <p>
+                  In the history of twentieth-century science, few tragedies mirror the fate of <strong>Shu Xingbei (束星北)</strong>, often hailed as China's "Einstein" and a titan of theoretical physics and relativity. A brilliant mind endowed with fierce independent critical faculties, Shu refused to bend to administrative dogmatism, political opportunism, or mediocre consensus.
+                </p>
+                <p>
+                  For his refusal to conform, he was subjected to decades of marginalization, humiliation, and manual labor—cleaning toilets and sweeping floors on campuses where his intellectual inferiors held administrative power. The mainstream establishment did not merely fail to protect him; it actively participated in his ostracization, proving that institutional bureaucracies view independent genius not as an asset, but as an intolerable threat to hierarchical control.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">2. Yitang Zhang: Washing Dishes at Subway While Solving Prime Conjectures</h3>
+                <p>
+                  The modern academic establishment demands endless grant funding, high-impact publication metrics, and sycophantic adherence to citation cartels as prerequisites for respect. Yet, history's most profound mathematical breakthroughs frequently emerge entirely outside this corrupt apparatus.
+                </p>
+                <p>
+                  Consider <strong>Yitang Zhang (张益唐)</strong>. While institutional elites rewarded themselves with prestigious titles and administrative funding for churning out incremental garbage, Zhang worked in utter obscurity, washing dishes at a Subway sandwich shop and serving as an adjunct lecturer while quietly making monumental strides toward resolving the bounded gaps between prime numbers (the twin prime conjecture). Mainstream academia ignored him until his breakthrough was too mathematically undeniable to suppress. Zhang’s ordeal stands as an indictment of a system that starves true thinkers while lavishing resources on careerist conformists.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">3. The Total Internet Censorship of the Zhu Yuejun Incident</h3>
+                <p>
+                  If solitary geniuses face professional marginalization, whistleblowers who dare expose systemic academic fraud face total digital annihilation. 
+                </p>
+                <p>
+                  The whistleblowing revelations surrounding the <strong>Zhu Yuejun (朱跃军)</strong> incident—which exposed uncomfortable truths regarding institutional misconduct, data manipulation, and administrative shielding—were met with immediate, heavy-handed censorship. Across major web portals and social platforms, discussions, articles, and documentation concerning the Zhu Yuejun revelations were scrubbed clean. 
+                </p>
+                <p>
+                  This stark contrast reveals the dark mechanics of modern institutional self-preservation: fraudulent papers with fabricated data continue to enjoy protected publication and citation rings, while genuine whistleblowers exposing corruption are systematically erased from public view.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">4. Conclusion: Defending the Memory of Truth-Tellers</h3>
+                <p>
+                  From Shu Xingbei’s tragic persecution and Yitang Zhang’s dishwashing obscurity to the swift internet-wide scrubbing of the Zhu Yuejun whistleblowing disclosures, the message sent by the academic establishment is unmistakable: conformity is rewarded, whistleblowing is erased, and independent truth is treated as a dangerous contagion. 
+                </p>
+                <p>
+                  By archiving these accounts and unredacted critiques, we ensure that the sacrifices of independent thinkers and silenced whistleblowers are not erased by the sanitized PR narratives of institutional cartels.
+                </p>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & Historical Documentation</h4>
+                <ul className="text-xs text-slate-400 space-y-2">
+                  <li>[1] Historical Archives on Shu Xingbei and Institutional Non-Conformity.</li>
+                  <li>[2] Biographical Accounts of Yitang Zhang and Prime Gap Breakthroughs.</li>
+                  <li>[3] Documentation on Institutional Censorship and the Suppression of the Zhu Yuejun Whistleblowing Disclosures.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
+        {activeTab === 'absurd_theater' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            {/* The Absurd Theater of Peer Review Monograph */}
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/25">
+                  Scholarly Monograph & Peer Review Critique
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  The Absurd Theater of Peer Review: Data Tweaking Corrigenda, Nature's Patronage of Fabrication, and the Fallacy of Editorial Infallibility
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Yue Liu (刘跃)
+                </p>
+                <div className="text-xs text-slate-400 space-y-1">
+                  <p>Published: December 2026</p>
+                  <p className="font-mono text-indigo-400">
+                    Topics: Peer Review Impotence • Data Corrigenda Fallacy • Nature's Editorial Patronage • Cargo Cult Science vs. Newton's Era
+                  </p>
+                </div>
+              </div>
+
+              {/* Video Player */}
+              <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden p-4 space-y-3">
+                <div className="flex items-center justify-between text-xs text-slate-400">
+                  <span className="font-semibold text-rose-400 flex items-center gap-1.5">
+                    <Video className="w-4 h-4" /> 专题视频：同行评审的荒诞剧场——数据造假轻松改错、Nature连环站台与现代科学界的虚伪防线
+                  </span>
+                  <span>Local Media Asset</span>
+                </div>
+                <div className="relative bg-black flex items-center justify-center aspect-video rounded-lg overflow-hidden">
+                  <video
+                    ref={videoRef10}
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="auto"
+                    onPlay={() => setIsPlaying10(true)}
+                    onPause={() => setIsPlaying10(false)}
+                    onError={(e) => console.error("Video 10 playback error:", e)}
+                  >
+                    <source src="/assets/aistudio/13441957806696532_128f7740.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+
+              {/* Abstract */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Core Monograph Premise</h2>
+                <p className="text-sm text-slate-300 leading-relaxed italic">
+                  In contemporary science, a fabricator need only tweak data and issue a cosmetic corrigendum under the pretense that "conclusions remain unaffected." Elite flagships like Nature continuously shield and patronize fraudsters. When reviewers fail to notice that Excel formulas or random number generators produced the data, the mainstream establishment claims that "reviewers only check logic and conclusions, not underlying data fabrication." Yet, when critics point out that over 95% of SCI top-journal papers are garbage, the establishment retreats to the defense that "peer review prevents an inundation of errors." This article exposes the sheer absurdity of modern peer review.
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">1. The Triviality of Data Tweaking and Corrigenda</h3>
+                <p>
+                  One of the most farcical aspects of modern academic publishing is the "corrigendum routine." When a paper is exposed for blatant data fabrication or impossible numerical duplication, the authors simply submit a brief corrigendum: <em>"Due to an oversight in figure assembly, incorrect data files were plotted. The corrected data curves are provided here. The main conclusions of the paper remain unaffected."</em>
+                </p>
+                <p>
+                  Journals accept these revisions with open arms, restoring the paper's validity instantly. The underlying premise—that fabricated data can be swapped out overnight without invalidating the foundational theory—reveals that the data was never empirical to begin with; it was merely illustrative window dressing for a pre-conceived narrative.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">2. Nature's Unwavering Patronage of Fabricators</h3>
+                <p>
+                  Why do elite publishing houses like <em>Nature</em> repeatedly act as shields for discredited authors? Because admitting widespread systemic fabrication would destroy the myth of elite curation upon which their impact factors and subscription revenues depend.
+                </p>
+                <p>
+                  When fraudulent lines of research persist for decades, institutional defenders blame "timid experts," while editorial boards quietly protect their star contributors. The institutional reflex is always damage limitation: frame the fraudster as an isolated bad actor while protecting the overarching editorial monopoly.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">3. The Catch-22 of Reviewer Accountability</h3>
+                <p>
+                  The defense mechanisms of modern peer review are self-contradictory:
+                </p>
+                <ul className="list-disc pl-6 space-y-2 text-xs md:text-sm text-slate-300">
+                  <li>
+                    <strong>When Excel formulas and random numbers are exposed in published data:</strong> Mainstream defenders argue, <em>"Reviewers only check logical consistency and conclusions; they cannot be expected to audit raw spreadsheets or detect data generation scripts."</em>
+                  </li>
+                  <li>
+                    <strong>When critics point out that 95% of SCI papers are garbage containing errors unbefitting an undergraduate:</strong> The establishment shifts ground: <em>"Reviewers cannot distinguish true innovation from advanced work; they must rely on whether experiments were purportedly performed."</em>
+                  </li>
+                  <li>
+                    <strong>When you ask how reviewers can judge experimental validity if they cannot even detect random number generation:</strong> The final fallback is invoked: <em>"There is no better system than peer review. Without it, garbage and error would flood academic literature."</em>
+                  </li>
+                </ul>
+
+                <h3 className="text-xl font-bold text-white pt-4">4. Newton's Era vs. The Modern SCI Garbage Flood</h3>
+                <p>
+                  The establishment's warning that abandoning peer review would cause an inundation of garbage is historically illiterate. In the era of Isaac Newton, scientific communication was unmediated by anonymous peer review gatekeepers; yet, that era witnessed the foundational establishment of physics, calculus, and celestial mechanics.
+                </p>
+                <p>
+                  Conversely, the modern era of rigid peer review floods global databases with millions of metric-compliant, error-ridden SCI papers that even undergraduate students should instantly recognize as invalid. Peer review has not prevented garbage; it has institutionalized it. If academic publishing returned to being an open platform for rigorous intellectual debate rather than an automated grading machine for career advancement, low-quality fabricated literature would plummet overnight.
+                </p>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & Archival Notes</h4>
+                <ul className="text-xs text-slate-400 space-y-2">
+                  <li>[1] Yue Liu, <em>The Absurd Theater of Peer Review and Editorial Patronage</em>, 2026.</li>
+                  <li>[2] Critical Reflections on Peer Review Gatekeeping and Scientific Epistemology.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
+        {activeTab === 'positive_energy' && (
+          <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
+            {/* Positive Energy Narratives Essay */}
+            <article className="bg-slate-900 border border-slate-800 rounded-2xl p-8 md:p-12 shadow-2xl space-y-8">
+              <div className="border-b border-slate-800 pb-8 space-y-4 text-center">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/25">
+                  Scholarly Monograph & Narrative Critique
+                </span>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                  The Manufactured Myth of Academic Success: Positive Energy Narratives, Institutional Sugarcoating, and the Sanitization of Truth
+                </h1>
+                <p className="text-base font-medium text-rose-300">
+                  Yue Liu (刘跃)
+                </p>
+                <div className="text-xs text-slate-400 space-y-1">
+                  <p>Published: December 2026</p>
+                  <p className="font-mono text-indigo-400">
+                    Topics: Positive Energy Censorship • Sugarcoating Cargo Cult Science • Institutional PR & Narrative Weathering
+                  </p>
+                </div>
+              </div>
+
+              {/* Video Player */}
+              <div className="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden p-4 space-y-3">
+                <div className="flex items-center justify-between text-xs text-slate-400">
+                  <span className="font-semibold text-rose-400 flex items-center gap-1.5">
+                    <Video className="w-4 h-4" /> 专题视频：正能量主角不赢就过不了审？为啥很难复刻书本的成功与学术圈的“正能量包装”
+                  </span>
+                  <span>Local Media Asset</span>
+                </div>
+                <div className="relative bg-black flex items-center justify-center aspect-video rounded-lg overflow-hidden">
+                  <video
+                    ref={videoRef9}
+                    className="w-full h-full object-contain"
+                    controls
+                    playsInline
+                    preload="auto"
+                    onPlay={() => setIsPlaying9(true)}
+                    onPause={() => setIsPlaying9(false)}
+                    onError={(e) => console.error("Video 9 playback error:", e)}
+                  >
+                    <source src="/assets/aistudio/13441957881786223_754020f6.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              </div>
+
+              {/* Abstract */}
+              <div className="bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-3">
+                <h2 className="text-sm font-bold tracking-wider text-rose-400 uppercase">Core Monograph Premise</h2>
+                <p className="text-sm text-slate-300 leading-relaxed italic">
+                  In modern academia, just as in censored media where "positive protagonists must always win," systemic failures are systematically sugarcoated into triumphant inspirational stories. When cargo cult science, data fabrication, academic PUA, and stolen research are reframed by official university PR into uplifting narratives of overtime dedication (such as "70% of experiments redone"), the dark reality of institutional corruption is whitewashed into "positive energy." This article explores how mainstream narratives weather and sanitize historical truth into polished institutional myths.
+                </p>
+              </div>
+
+              {/* Body Content */}
+              <div className="space-y-6 text-slate-300 text-sm md:text-base leading-relaxed">
+                <h3 className="text-xl font-bold text-white pt-4">1. The Censorship of Reality: Why Protagonists Must Always Win</h3>
+                <p>
+                  A pervasive rule governs institutional storytelling: "Positive energy protagonists cannot lose, or the project will not pass censorship." In creative works, memoirs, and academic success stories alike, raw reality is subjected to rigorous narrative grooming. 
+                </p>
+                <p>
+                  When prominent scholars return from abroad claiming self-sacrificial dedication to build domestic science, or when university laboratories churn out high-impact papers amidst grueling overtime, official media broadcasts these narratives as radiant examples of "positive energy." Yet, behind the triumphant press releases often lie toxic advisor-student PUA, data fabrication, and systemic corner-cutting.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">2. Sugarcoating Cargo Cult Science into National Pride</h3>
+                <p>
+                  The most grotesque distortion in modern science is how cargo cult science—the mechanical manufacturing of metric-compliant garbage papers—is repeatedly reframed as national technological advancement. 
+                </p>
+                <p>
+                  When independent investigators expose massive data duplication or Excel-generated numbers in top-tier journals, institutional PR departments immediately deploy damage control, transforming potential scandals into stories of passionate graduate students working through Chinese New Year eve. The grueling labor of fixing manipulated figures is romanticized as "heroic resilience," turning negative systemic corruption into positive institutional propaganda.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">3. The Fossilization and Weathering of Historical Truth</h3>
+                <p>
+                  History, as recorded by mainstream media and institutional narratives, resembles a fossilized monument. Before truth is preserved in historical texts, it undergoes weathering, erosion, and deliberate institutional polishing. 
+                </p>
+                <p>
+                  Natural wind and rain erode stone monuments down to minor, unnoticeable scratches; similarly, editorial gatekeepers and PR machines erode uncomfortable facts—such as peer review rejections, data fabrication scandals, and silenced whistleblowers—until only a sanitized, polite, and palatable myth remains. Future generations reading mainstream narratives will believe the fabricated consensus precisely because the polished myth is infinitely easier to market than the messy, dark reality.
+                </p>
+
+                <h3 className="text-xl font-bold text-white pt-4">4. Conclusion: Preserving Unfiltered Truth Against Sugarcoated Myths</h3>
+                <p>
+                  This is why independent critique archives and unredacted peer review repositories matter. By bypassing institutional PR sugarcoating and preserving raw rejection letters, unedited manuscripts, and AI audit data, we ensure that historical truth is not entirely weathered away by the relentless tide of manufactured "positive energy."
+                </p>
+              </div>
+
+              {/* References */}
+              <div className="border-t border-slate-800 pt-6 space-y-3">
+                <h4 className="text-sm font-bold text-white uppercase tracking-wider">References & Archival Notes</h4>
+                <ul className="text-xs text-slate-400 space-y-2">
+                  <li>[1] Yue Liu, <em>The Manufactured Myth of Academic Success: Positive Energy Narratives and Institutional Sugarcoating</em>, 2026.</li>
+                  <li>[2] Critical Reflections on Institutional PR and Academic Storytelling (2025–2026).</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        )}
+
         {activeTab === 'leftover_science' && (
           <div className="space-y-8 animate-in fade-in duration-300 max-w-4xl mx-auto">
             {/* How Much Real Science Is Left Essay */}
