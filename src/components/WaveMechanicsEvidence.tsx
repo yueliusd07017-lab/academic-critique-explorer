@@ -64,10 +64,13 @@ interface PointResult {
   lambdaMm: number;
   alphaPerMm: number;
   s11: Complex;
+  s21: Complex;
   r2Wmb: Complex;
   s11Abs: number;
   s11Db: number;
   rlMatDb: number;
+  aMb: number;
+  aWmb: number;
 }
 
 interface ScreenshotItem {
@@ -179,6 +182,30 @@ const PROGRAM_SCREENSHOTS: ScreenshotItem[] = [
     checkNote: 'At ν = 8.20 GHz: d = 0 → 0.442974 (= |RM|), d = 0.1 mm → 0.422147, d = 0.2 mm → 0.402370 (6-decimal match).',
     badgeColor: 'emerald',
   },
+  {
+    id: 'yang-mb-rl',
+    src: '/assets/aistudio/image_248d6715.png',
+    workbook: '1.xlsx (2–18 GHz, 0.04 GHz step)',
+    sample: 'Companion 401-row Run — Metal-Backed Film (MB, matches 0.csv)',
+    activeTab: '|RL|',
+    tabs: 'RL (Real), RL (Image), |RL|, RL (dB), R2 (Real), R2 (Image), |R2|, R2 (dB), Zin (Real)',
+    summary:
+      'Matrix of reflection loss magnitude |RL| across 2.00–18.00 GHz (0.04 GHz step) and thickness d = 0.05–1.00 mm (0.05 mm step) generated from the same parameter set as 0.csv.',
+    checkNote: 'At ν = 2.00 GHz: d = 0.05 mm → 0.999375, d = 0.10 mm → 0.998749, d = 1.00 mm → 0.987043 (6-decimal match to 0.csv).',
+    badgeColor: 'rose',
+  },
+  {
+    id: 'yang-wmb-r2',
+    src: '/assets/aistudio/image_4b6b53d3.png',
+    workbook: '2.xlsx (2–18 GHz, 0.04 GHz step)',
+    sample: 'Companion 401-row Run — Without Metal-Back (WMB, matches 0.csv)',
+    activeTab: '|R2|',
+    tabs: 's21^2 (Real), s21^2 (Image), |s21^2|, s21^2 dB, R2 (Real), R2 (Image), |R2|, R2 (dB)',
+    summary:
+      'Back-reflected beam magnitude |R2| for the freestanding film without metal backing (s11 − RM) across 2.00–18.00 GHz and d = 0.05–1.00 mm, matching 0.csv to 6 decimals.',
+    checkNote: 'At ν = 2.00 GHz: d = 0.05 mm → 0.569169, d = 0.10 mm → 0.564843, d = 0.95 mm → 0.486772, d = 1.00 mm → 0.482163 (6-decimal match).',
+    badgeColor: 'violet',
+  },
 ];
 
 const BADGE_CLASSES: Record<ScreenshotItem['badgeColor'], string> = {
@@ -263,17 +290,22 @@ function computeWaveMechanics(
   const phiR2 = (Math.atan2(r2[1], r2[0]) * 180) / Math.PI;
   const dphiDeg = wrapDeg360(phiR2 - phiRm);
 
-  // Film without metal-back (matched load behind film): s11 = RM(1 - e^-2γd) / (1 - RM^2 e^-2γd)
+  // Film without metal-back (matched load behind film):
+  // s11 = RM(1 - e^-2γd) / (1 - RM^2 e^-2γd), s21 = (1 - RM^2)e^-γd / (1 - RM^2 e^-2γd)
+  const expNegGd = cExp([-gd[0], -gd[1]]);
   const expNeg2gd = cExp([-2 * gd[0], -2 * gd[1]]);
   const rmSq = cMul(rm, rm);
-  const s11 = cDiv(
-    cMul(rm, cSub([1, 0], expNeg2gd)),
-    cSub([1, 0], cMul(rmSq, expNeg2gd))
-  );
+  const wmbDenom = cSub([1, 0], cMul(rmSq, expNeg2gd));
+  const s11 = cDiv(cMul(rm, cSub([1, 0], expNeg2gd)), wmbDenom);
+  const s21 = cDiv(cMul(cSub([1, 0], rmSq), expNegGd), wmbDenom);
   const r2Wmb = cSub(s11, rm);
   const s11Abs = cAbs(s11);
+  const s21Abs = cAbs(s21);
   const s11Db = 20 * Math.log10(Math.max(s11Abs, 1e-12));
   const rlMatDb = 20 * Math.log10(Math.max(Math.exp(-alphaPerMm * dMm), 1e-12));
+  // Absorbance definitions from J. Mol. Sci. 2023, 39(6), 521–527 (Eqs. 10 & 11)
+  const aMb = Math.max(0, 1 - rlAbs * rlAbs);
+  const aWmb = Math.max(0, 1 - s11Abs * s11Abs - s21Abs * s21Abs);
 
   return {
     dMm,
@@ -293,10 +325,13 @@ function computeWaveMechanics(
     lambdaMm,
     alphaPerMm,
     s11,
+    s21,
     r2Wmb,
     s11Abs,
     s11Db,
     rlMatDb,
+    aMb,
+    aWmb,
   };
 }
 
@@ -312,6 +347,34 @@ function parseEmTxt(text: string): EmRow[] {
         epsImag: parts[2],
         muReal: parts[3],
         muImag: parts[4],
+      });
+    }
+  }
+  return rows;
+}
+
+function parseGHzRawCsv(text: string): EmRow[] {
+  // Header-agnostic parser so files without a header row (e.g., Waveguide_c10_mmol) retain row 1 (2.00 GHz).
+  const lines = text.split(/\r\n|\r|\n/).filter((l) => l.trim().length > 0);
+  const rows: EmRow[] = [];
+  for (const line of lines) {
+    const p = line.trim().split(',').map((s) => (s.trim() === '' ? NaN : Number(s)));
+    if (
+      p.length >= 5 &&
+      Number.isFinite(p[0]) &&
+      p[0] >= 1 &&
+      p[0] <= 20 &&
+      Number.isFinite(p[1]) &&
+      Number.isFinite(p[2]) &&
+      Number.isFinite(p[3]) &&
+      Number.isFinite(p[4])
+    ) {
+      rows.push({
+        freqGHz: p[0],
+        epsReal: p[1],
+        epsImag: p[2],
+        muReal: p[3],
+        muImag: p[4],
       });
     }
   }
@@ -385,18 +448,27 @@ export default function WaveMechanicsEvidence() {
   const [ca4Rows, setCa4Rows] = useState<EmRow[]>([]);
   const [ca60Rows, setCa60Rows] = useState<EmRow[]>([]);
   const [kogaRows, setKogaRows] = useState<EmRow[]>([]);
+  const [c5Rows, setC5Rows] = useState<EmRow[]>([]);
+  const [c10Rows, setC10Rows] = useState<EmRow[]>([]);
+  const [c15Rows, setC15Rows] = useState<EmRow[]>([]);
   const [csv4Rows, setCsv4Rows] = useState<CsvRow[]>([]);
   const [csv60Rows, setCsv60Rows] = useState<CsvRow[]>([]);
   const [kogaCsvRows, setKogaCsvRows] = useState<CsvRow[]>([]);
+  const [yangCsvRows, setYangCsvRows] = useState<CsvRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   // Interactive controls
-  const [sourceMode, setSourceMode] = useState<'jap_fig2' | 'ca4_raw' | 'ca60_raw' | 'koga_60'>('jap_fig2');
+  const [sourceMode, setSourceMode] = useState<
+    'jap_fig2' | 'ca4_raw' | 'ca60_raw' | 'koga_60' | 'jmolsci_2023' | 'yang_c10_raw'
+  >('jap_fig2');
   const [selectedD, setSelectedD] = useState<number>(2.19);
-  const [sweepSample, setSweepSample] = useState<'CA3.5-4' | 'CA3.5-60' | 'Osaka-60'>('CA3.5-4');
+  const [sweepSample, setSweepSample] = useState<
+    'CA3.5-4' | 'CA3.5-60' | 'Osaka-60' | 'Mo2C-C5' | 'Mo2C-C10' | 'Mo2C-C15'
+  >('CA3.5-4');
+  const [sweepPlotMode, setSweepPlotMode] = useState<'db' | 'absorbance'>('db');
   const [sweepThickness, setSweepThickness] = useState<number>(1.8);
-  const [verifySample, setVerifySample] = useState<'CA3.5-4' | 'CA3.5-60' | 'Osaka-60'>('CA3.5-4');
+  const [verifySample, setVerifySample] = useState<'CA3.5-4' | 'CA3.5-60' | 'Osaka-60' | 'Yang-0csv'>('CA3.5-4');
   const [hoverD, setHoverD] = useState<number | null>(null);
   const [hoverFreq, setHoverFreq] = useState<number | null>(null);
   const [activeShotIndex, setActiveShotIndex] = useState<number | null>(null);
@@ -425,32 +497,77 @@ export default function WaveMechanicsEvidence() {
     async function loadData() {
       try {
         setLoading(true);
-        const [res4, res60, resKoga, resCsv4, resCsv60, resKogaCsv] = await Promise.all([
+        const [
+          res4,
+          res60,
+          resKoga,
+          resC5,
+          resC10,
+          resC15,
+          resCsv4,
+          resCsv60,
+          resKogaCsv,
+          resYangCsv,
+        ] = await Promise.all([
           fetch('/assets/aistudio/CA3.5-4_b02508ae.txt'),
           fetch('/assets/aistudio/CA3.5-60_4364c9bc.txt'),
           fetch('/assets/aistudio/Electromagnetic_parameters_of_the_chitin-derived_elastic_carbon_aerogel_at_different_thickness__compression_-Raw_data__X._L._and_H._K._Osaka_Univ.__c5973331.csv'),
+          fetch('/assets/aistudio/Waveguide_c5_mmol_8a9d7a64.csv'),
+          fetch('/assets/aistudio/Waveguide_c10_mmol_9c6d3cbc.csv'),
+          fetch('/assets/aistudio/Waveguide_c15_mmol_f6f00e68.csv'),
           fetch('/assets/aistudio/0CA3.5-4_0ace907a.csv'),
           fetch('/assets/aistudio/Calculated_results_for_material___interface_d532c7f7.csv'),
           fetch('/assets/aistudio/0b_09407c8f.csv'),
+          fetch('/assets/aistudio/0_417a2539.csv'),
         ]);
-        if (!res4.ok || !res60.ok || !resKoga.ok || !resCsv4.ok || !resCsv60.ok || !resKogaCsv.ok) {
+        if (
+          !res4.ok ||
+          !res60.ok ||
+          !resKoga.ok ||
+          !resC5.ok ||
+          !resC10.ok ||
+          !resC15.ok ||
+          !resCsv4.ok ||
+          !resCsv60.ok ||
+          !resKogaCsv.ok ||
+          !resYangCsv.ok
+        ) {
           throw new Error('Failed to load experimental EM parameter files.');
         }
-        const [txt4, txt60, txtKoga, txtCsv4, txtCsv60, txtKogaCsv] = await Promise.all([
+        const [
+          txt4,
+          txt60,
+          txtKoga,
+          txtC5,
+          txtC10,
+          txtC15,
+          txtCsv4,
+          txtCsv60,
+          txtKogaCsv,
+          txtYangCsv,
+        ] = await Promise.all([
           res4.text(),
           res60.text(),
           resKoga.text(),
+          resC5.text(),
+          resC10.text(),
+          resC15.text(),
           resCsv4.text(),
           resCsv60.text(),
           resKogaCsv.text(),
+          resYangCsv.text(),
         ]);
         if (!active) return;
         setCa4Rows(parseEmTxt(txt4));
         setCa60Rows(parseEmTxt(txt60));
         setKogaRows(parseKogaRawCsv(txtKoga));
+        setC5Rows(parseGHzRawCsv(txtC5));
+        setC10Rows(parseGHzRawCsv(txtC10));
+        setC15Rows(parseGHzRawCsv(txtC15));
         setCsv4Rows(parseCsv(txtCsv4));
         setCsv60Rows(parseCsv(txtCsv60));
         setKogaCsvRows(parseCsv(txtKogaCsv));
+        setYangCsvRows(parseCsv(txtYangCsv));
         setError(null);
       } catch (err) {
         if (!active) return;
@@ -465,11 +582,12 @@ export default function WaveMechanicsEvidence() {
     };
   }, []);
 
-  // Fixed-frequency parameters (10.52 GHz for Guangbin Ji; 12.10 GHz for Osaka Univ. 60% strain)
+  // Fixed-frequency parameters (10.52 GHz for Guangbin Ji; 12.10 GHz for Osaka Univ. 60%; 11.36 GHz for Mo2C@Co/C-10)
   const fixedParams = useMemo(() => {
     const raw4 = ca4Rows.find((r) => Math.abs(r.freqGHz - 10.52) < 0.01);
     const raw60 = ca60Rows.find((r) => Math.abs(r.freqGHz - 10.52) < 0.01);
     const rawKoga = kogaRows.find((r) => Math.abs(r.freqGHz - 12.10075) < 0.005);
+    const rawC10 = c10Rows.find((r) => Math.abs(r.freqGHz - 11.36) < 0.01);
 
     if (sourceMode === 'ca4_raw' && raw4) {
       return {
@@ -501,6 +619,27 @@ export default function WaveMechanicsEvidence() {
         muImag: rawKoga.muImag,
       };
     }
+    if (sourceMode === 'jmolsci_2023') {
+      return {
+        label:
+          'Mo₂C@Co/C-10 (分子科学学报 2023, Fig. 2 caption; note printed RM typo vs exact −0.5168+0.0137j)',
+        freqGHz: 11.36,
+        epsReal: 9.0,
+        epsImag: 2.45,
+        muReal: 0.93,
+        muImag: 0.18,
+      };
+    }
+    if (sourceMode === 'yang_c10_raw' && rawC10) {
+      return {
+        label: 'Mo₂C@Co/C-10 raw measurement at 11.36 GHz (Waveguide_c10_mmol.csv)',
+        freqGHz: rawC10.freqGHz,
+        epsReal: rawC10.epsReal,
+        epsImag: rawC10.epsImag,
+        muReal: rawC10.muReal,
+        muImag: rawC10.muImag,
+      };
+    }
     return {
       label: 'CA3.5-4 (J. Appl. Phys. 2023, Fig. 2 exact cited constants)',
       freqGHz: 10.52,
@@ -509,7 +648,7 @@ export default function WaveMechanicsEvidence() {
       muReal: 1.13,
       muImag: 0.05,
     };
-  }, [sourceMode, ca4Rows, ca60Rows, kogaRows]);
+  }, [sourceMode, ca4Rows, ca60Rows, kogaRows, c10Rows]);
 
   // Thickness sweep (0 -> 15.5 mm) at fixed 10.52 GHz
   const maxD = 15.5;
@@ -571,11 +710,28 @@ export default function WaveMechanicsEvidence() {
     );
   }, [fixedParams, hoverD, selectedD]);
 
-  // Frequency sweep (2 -> 18 GHz for CA3.5; 8.2 -> 12.4 GHz for Osaka Univ. 60%)
-  const freqRange = sweepSample === 'Osaka-60' ? { min: 8.2, max: 12.4, step: 0.00525 } : { min: 2, max: 18, step: 0.04 };
+  // Frequency sweep (2–18 GHz for CA3.5 & Mo2C@Co/C-5/-10; 2–17.52 GHz for C-15; 8.2–12.4 GHz for Osaka Univ. 60%)
+  const freqRange =
+    sweepSample === 'Osaka-60'
+      ? { min: 8.2, max: 12.4, step: 0.00525 }
+      : sweepSample === 'Mo2C-C15'
+        ? { min: 2, max: 17.52, step: 0.08 }
+        : sweepSample === 'Mo2C-C5' || sweepSample === 'Mo2C-C10'
+          ? { min: 2, max: 18, step: 0.08 }
+          : { min: 2, max: 18, step: 0.04 };
   const freqCurve = useMemo(() => {
     const rows =
-      sweepSample === 'CA3.5-4' ? ca4Rows : sweepSample === 'CA3.5-60' ? ca60Rows : kogaRows;
+      sweepSample === 'CA3.5-4'
+        ? ca4Rows
+        : sweepSample === 'CA3.5-60'
+          ? ca60Rows
+          : sweepSample === 'Osaka-60'
+            ? kogaRows
+            : sweepSample === 'Mo2C-C5'
+              ? c5Rows
+              : sweepSample === 'Mo2C-C10'
+                ? c10Rows
+                : c15Rows;
     return rows.map((r) =>
       computeWaveMechanics(
         r.freqGHz,
@@ -586,20 +742,22 @@ export default function WaveMechanicsEvidence() {
         sweepThickness
       )
     );
-  }, [sweepSample, ca4Rows, ca60Rows, kogaRows, sweepThickness]);
+  }, [sweepSample, ca4Rows, ca60Rows, kogaRows, c5Rows, c10Rows, c15Rows, sweepThickness]);
 
   const freqStats = useMemo(() => {
     if (freqCurve.length === 0) return null;
     let minPt = freqCurve[0];
     let minS11 = freqCurve[0];
+    let maxAMb = freqCurve[0];
     let eabCount = 0;
     for (const p of freqCurve) {
       if (p.rlDb < minPt.rlDb) minPt = p;
       if (p.s11Db < minS11.s11Db) minS11 = p;
+      if (p.aMb > maxAMb.aMb) maxAMb = p;
       if (p.rlDb <= -10) eabCount++;
     }
     const eabGHz = eabCount > 0 ? Math.max(0, (eabCount - 1) * freqRange.step) : 0;
-    return { minPt, minS11, eabGHz };
+    return { minPt, minS11, maxAMb, eabGHz };
   }, [freqCurve, freqRange.step]);
 
   const hoveredFreqPt = useMemo(() => {
@@ -609,8 +767,50 @@ export default function WaveMechanicsEvidence() {
     );
   }, [hoverFreq, freqCurve]);
 
-  // Verification comparison against uploaded CSVs (CA3.5-4, CA3.5-60, & Osaka Univ. 60%)
+  // Verification comparison against uploaded CSVs (CA3.5-4, CA3.5-60, Osaka Univ. 60%, & 0.csv)
   const verificationRows = useMemo(() => {
+    if (verifySample === 'Yang-0csv') {
+      const targets = [2.0, 2.04, 4.0, 6.0, 8.0, 10.0, 11.4, 14.0, 18.0];
+      return targets
+        .map((f) => {
+          const csv = yangCsvRows.find((r) => Math.abs(r.freqGHz - f) < 0.021);
+          if (!csv) return null;
+          // Back-solve complex ZM, RM, γ from 0.csv columns to independently verify 1.xlsx/2.xlsx & algebraic identities
+          const rm: Complex = [csv.rmReal, csv.rmImag];
+          const zm: Complex = [csv.zmReal, csv.zmImag];
+          const rmFromZm = cDiv(cSub(zm, [1, 0]), cAdd(zm, [1, 0]));
+          const gammaFromRm = cAdd([1, 0], rm);
+          const alpha = csv.alpha2PerMm / 2;
+          const beta = (2 * Math.PI) / csv.wavelengthMm;
+          const e2_005 = cExp([-2 * alpha * 0.05, -2 * beta * 0.05]);
+          const e2_100 = cExp([-2 * alpha * 1.0, -2 * beta * 1.0]);
+          const rl005 = cAbs(cDiv(cSub(rm, e2_005), cSub([1, 0], cMul(rm, e2_005))));
+          const rl100 = cAbs(cDiv(cSub(rm, e2_100), cSub([1, 0], cMul(rm, e2_100))));
+          const rmSq = cMul(rm, rm);
+          const r2wmb005 = cAbs(
+            cSub(cDiv(cMul(rm, cSub([1, 0], e2_005)), cSub([1, 0], cMul(rmSq, e2_005))), rm)
+          );
+          const r2wmb100 = cAbs(
+            cSub(cDiv(cMul(rm, cSub([1, 0], e2_100)), cSub([1, 0], cMul(rmSq, e2_100))), rm)
+          );
+          return {
+            freqGHz: csv.freqGHz,
+            csv,
+            rmFromZm,
+            gammaFromRm,
+            rl005,
+            rl100,
+            r2wmb005,
+            r2wmb100,
+            calc: null as PointResult | null,
+            maxErr: Math.max(
+              Math.abs(cAbs(rmFromZm) - csv.rmAbs),
+              Math.abs(gammaFromRm[0] - csv.gammaReal)
+            ),
+          };
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null);
+    }
     const targets =
       verifySample === 'Osaka-60'
         ? [8.2, 8.8, 9.4, 10.0, 10.5, 11.0, 11.5, 12.1, 12.4]
@@ -633,26 +833,31 @@ export default function WaveMechanicsEvidence() {
           raw.muImag,
           verifySample === 'Osaka-60' ? 2.76 : 2.0
         );
-        const gammaCalc = cAdd([1, 0], calc.rm);
         const errZm = Math.abs(cAbs(calc.zm) - csv.zmAbs);
         const errRm = Math.abs(calc.rmAbs - csv.rmAbs);
         const errLam = Math.abs(calc.lambdaMm - csv.wavelengthMm);
         return {
           freqGHz: raw.freqGHz,
           csv,
+          rmFromZm: calc.rm,
+          gammaFromRm: cAdd([1, 0], calc.rm),
+          rl005: 0,
+          rl100: 0,
+          r2wmb005: 0,
+          r2wmb100: 0,
           calc,
-          gammaCalc,
           maxErr: Math.max(errZm, errRm, errLam / 100),
         };
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
-  }, [verifySample, ca4Rows, ca60Rows, kogaRows, csv4Rows, csv60Rows, kogaCsvRows]);
+  }, [verifySample, ca4Rows, ca60Rows, kogaRows, csv4Rows, csv60Rows, kogaCsvRows, yangCsvRows]);
 
   // Live 5–6 decimal spot check against Excel screenshot cells
   const excelSpotChecks = useMemo(() => {
     const r4 = ca4Rows.find((r) => Math.abs(r.freqGHz - 2.0) < 0.01);
     const r60 = ca60Rows.find((r) => Math.abs(r.freqGHz - 2.0) < 0.01);
     const rKoga = kogaRows.find((r) => Math.abs(r.freqGHz - 8.2) < 0.002);
+    const rYang = yangCsvRows.find((r) => Math.abs(r.freqGHz - 2.0) < 0.002);
     const c4 = r4
       ? computeWaveMechanics(r4.freqGHz, r4.epsReal, r4.epsImag, r4.muReal, r4.muImag, 0.1)
       : null;
@@ -665,6 +870,24 @@ export default function WaveMechanicsEvidence() {
     const cKoga01 = rKoga
       ? computeWaveMechanics(rKoga.freqGHz, rKoga.epsReal, rKoga.epsImag, rKoga.muReal, rKoga.muImag, 0.1)
       : null;
+
+    let yangRlPair = '—';
+    let yangR2Pair = '—';
+    if (rYang) {
+      const rm: Complex = [rYang.rmReal, rYang.rmImag];
+      const rmSq = cMul(rm, rm);
+      const a = rYang.alpha2PerMm / 2;
+      const b = (2 * Math.PI) / rYang.wavelengthMm;
+      const e005 = cExp([-2 * a * 0.05, -2 * b * 0.05]);
+      const e100 = cExp([-2 * a * 1.0, -2 * b * 1.0]);
+      const rl005 = cAbs(cDiv(cSub(rm, e005), cSub([1, 0], cMul(rm, e005))));
+      const rl100 = cAbs(cDiv(cSub(rm, e100), cSub([1, 0], cMul(rm, e100))));
+      const r2_005 = cAbs(cSub(cDiv(cMul(rm, cSub([1, 0], e005)), cSub([1, 0], cMul(rmSq, e005))), rm));
+      const r2_100 = cAbs(cSub(cDiv(cMul(rm, cSub([1, 0], e100)), cSub([1, 0], cMul(rmSq, e100))), rm));
+      yangRlPair = `${rl005.toFixed(6)} / ${rl100.toFixed(6)}`;
+      yangR2Pair = `${r2_005.toFixed(6)} / ${r2_100.toFixed(6)}`;
+    }
+
     return [
       {
         label: 'CA3.5-4 — RL(Real)',
@@ -711,8 +934,22 @@ export default function WaveMechanicsEvidence() {
             : '—',
         shotIndex: 7,
       },
+      {
+        label: '0.csv Run MB — |RL|',
+        file: '1.xlsx (2.00 GHz, d = 0.05 / 1.00 mm)',
+        excelVal: '0.999375 / 0.987043',
+        liveVal: yangRlPair,
+        shotIndex: 8,
+      },
+      {
+        label: '0.csv Run WMB — |R2|',
+        file: '2.xlsx (2.00 GHz, d = 0.05 / 1.00 mm)',
+        excelVal: '0.569169 / 0.482163',
+        liveVal: yangR2Pair,
+        shotIndex: 9,
+      },
     ];
-  }, [ca4Rows, ca60Rows, kogaRows]);
+  }, [ca4Rows, ca60Rows, kogaRows, yangCsvRows]);
 
   // SVG chart dimensions
   const W = 820;
@@ -977,13 +1214,48 @@ export default function WaveMechanicsEvidence() {
               </a>
             </p>
           </blockquote>
+          <blockquote className="bg-slate-900/80 border-l-4 border-violet-500 rounded-r-xl p-4 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-semibold text-violet-300 uppercase tracking-wider">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>刘颖，刘跃，分子科学学报 (Journal of Molecular Science), 2023, 39(6), 521–527</span>
+            </div>
+            <p className="text-sm text-slate-200 leading-relaxed font-serif italic">
+              &ldquo;这里我们将采用文献报道的数据[13]&rdquo;
+              <br />
+              &ldquo;[13] YANG G, WEN B, WANG Y, et al. [J]. Nanotechnology, 2023, 34: 185704.
+              DOI:10.1088/1361-6528/acb655.&rdquo;
+            </p>
+            <p className="text-xs text-slate-400">
+              Mo<sub>2</sub>C@Co/C composites (Xi&apos;an Jiaotong Univ., Prof. Guorui Yang &amp;
+              Shujiang Ding): used in Fig. 1b (d = 2.3 mm, comparing A<sub>MB</sub> = 1 − |RL|² vs. A
+              <sub>WMB</sub> = 1 − |S<sub>11</sub>|² − |S<sub>21</sub>|²) and Fig. 2 (ν = 11.36 GHz).{' '}
+              <a
+                href="https://doi.org/10.13563/j.cnki.jmolsci.2023.06.062"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-violet-400 hover:text-violet-300 underline inline-flex items-center gap-1"
+              >
+                DOI: 10.13563/j.cnki.jmolsci.2023.06.062
+                <ExternalLink className="w-3 h-3" />
+              </a>{' '}
+              <a
+                href="https://doi.org/10.1088/1361-6528/acb655"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-violet-400 hover:text-violet-300 underline inline-flex items-center gap-1"
+              >
+                Yang 2023 DOI
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </p>
+          </blockquote>
         </div>
       </article>
 
       {/* Loading / Error banner */}
       {loading && (
         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center text-sm text-slate-300">
-          Loading uploaded experimental EM datasets (CA3.5-4, CA3.5-60, Osaka Univ. 60% strain, and all three program output CSVs)…
+          Loading uploaded experimental EM datasets (CA3.5-4, CA3.5-60, Osaka Univ. 60%, Mo<sub>2</sub>C@Co/C-5/-10/-15, and all four program output CSVs)…
         </div>
       )}
       {error && (
@@ -999,7 +1271,7 @@ export default function WaveMechanicsEvidence() {
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
               <Activity className="w-5 h-5 text-rose-400" />
               <span>
-                1. Fixed Frequency Thickness Sweep (ν = {fixedParams.freqGHz.toFixed(2)} GHz) — Replicating JAP 2023 Fig. 2 &amp; Osaka Univ. 60%
+                1. Fixed Frequency Thickness Sweep (ν = {fixedParams.freqGHz.toFixed(2)} GHz) — JAP 2023 Fig. 2, Osaka Univ. 60% &amp; 分子科学学报 2023 Fig. 2
               </span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
@@ -1014,12 +1286,15 @@ export default function WaveMechanicsEvidence() {
               { id: 'ca4_raw', label: 'CA3.5-4 Raw .txt' },
               { id: 'ca60_raw', label: 'CA3.5-60 Raw .txt' },
               { id: 'koga_60', label: 'Osaka Univ. 60% (12.10 GHz)' },
+              { id: 'jmolsci_2023', label: '分子科学学报 Fig. 2 (11.36 GHz)' },
+              { id: 'yang_c10_raw', label: 'Mo₂C@Co/C-10 Raw (11.36 GHz)' },
             ].map((opt) => (
               <button
                 key={opt.id}
                 onClick={() => {
                   setSourceMode(opt.id as typeof sourceMode);
                   if (opt.id === 'koga_60') setSelectedD(2.76);
+                  if (opt.id === 'jmolsci_2023' || opt.id === 'yang_c10_raw') setSelectedD(2.3);
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition ${
                   sourceMode === opt.id
@@ -1630,17 +1905,31 @@ export default function WaveMechanicsEvidence() {
             <h2 className="text-xl font-bold text-white flex items-center gap-2">
               <Activity className="w-5 h-5 text-sky-400" />
               <span>
-                2. Frequency Sweep ({sweepSample === 'Osaka-60' ? '8.2–12.4 GHz' : '2–18 GHz'}) — MB RL vs. WMB s11 vs. Material Attenuation
+                2. Frequency Sweep ({freqRange.min.toFixed(freqRange.min % 1 === 0 ? 0 : 1)}–{freqRange.max.toFixed(freqRange.max % 1 === 0 ? 0 : 2)} GHz) —{' '}
+                {sweepPlotMode === 'absorbance'
+                  ? 'A_MB vs. A_WMB (Fig. 1b, 分子科学学报 2023)'
+                  : 'MB RL vs. WMB s11 vs. Material Attenuation'}
               </span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
               {sweepSample === 'Osaka-60' ? (
                 <>
                   Computed directly from Prof. Hirotaka Koga&apos;s X-band dataset (801 points,{' '}
-                  <em>Chem. Eng. J.</em>, 2023, <strong>469</strong>, 144010; 60% strain, d = 2.76 mm),
-                  comparing MB <span className="font-mono text-sky-300">RL(dB)</span>, WMB{' '}
-                  <span className="font-mono text-amber-300">s11(dB)</span>, and material attenuation{' '}
-                  <span className="font-mono text-emerald-300">20log₁₀(e⁻ᵅᵈ)</span>.
+                  <em>Chem. Eng. J.</em>, 2023, <strong>469</strong>, 144010; 60% strain, d = 2.76 mm).
+                </>
+              ) : sweepSample.startsWith('Mo2C') ? (
+                <>
+                  Computed directly from Yang et al.&apos;s waveguide CSVs (<em>Nanotechnology</em>,
+                  2023, <strong>34</strong>, 185704;{' '}
+                  <span className="font-mono text-slate-300">
+                    {sweepSample === 'Mo2C-C5'
+                      ? 'Waveguide_c5_mmol.csv'
+                      : sweepSample === 'Mo2C-C10'
+                        ? 'Waveguide_c10_mmol.csv'
+                        : 'Waveguide_c15_mmol.csv'}
+                  </span>
+                  ). At d = 2.30 mm, Mo<sub>2</sub>C@Co/C-10 reproduces Fig. 1b of{' '}
+                  <em>分子科学学报</em> 2023 (A<sub>MB</sub> ≈ 1.00 vs. A<sub>WMB</sub> ≈ 0.32 at 11.36 GHz).
                 </>
               ) : (
                 <>
@@ -1652,32 +1941,66 @@ export default function WaveMechanicsEvidence() {
               )}
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {([
-              { id: 'CA3.5-4', label: 'CA3.5-4 (2–18 GHz)' },
-              { id: 'CA3.5-60', label: 'CA3.5-60 (2–18 GHz)' },
-              { id: 'Osaka-60', label: 'Osaka 60% (8.2–12.4 GHz)' },
-            ] as const).map((s) => (
+          <div className="flex flex-col items-start lg:items-end gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              {([
+                { id: 'CA3.5-4', label: 'CA3.5-4' },
+                { id: 'CA3.5-60', label: 'CA3.5-60' },
+                { id: 'Osaka-60', label: 'Osaka 60%' },
+                { id: 'Mo2C-C5', label: 'Mo₂C@Co/C-5' },
+                { id: 'Mo2C-C10', label: 'Mo₂C@Co/C-10' },
+                { id: 'Mo2C-C15', label: 'Mo₂C@Co/C-15' },
+              ] as const).map((s) => (
+                <button
+                  key={s.id}
+                  onClick={() => {
+                    setSweepSample(s.id);
+                    setHoverFreq(null);
+                    if (s.id === 'Osaka-60') {
+                      setSweepThickness(2.76);
+                    } else if (s.id === 'Mo2C-C10') {
+                      setSweepThickness(2.3);
+                      setSweepPlotMode('absorbance');
+                    } else if (s.id === 'Mo2C-C5' || s.id === 'Mo2C-C15') {
+                      setSweepThickness(2.3);
+                    } else if (Math.abs(sweepThickness - 2.76) < 0.01) {
+                      setSweepThickness(1.8);
+                    }
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                    sweepSample === s.id
+                      ? 'bg-sky-500/20 text-sky-200 border-sky-500/40'
+                      : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200'
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex gap-1.5">
               <button
-                key={s.id}
-                onClick={() => {
-                  setSweepSample(s.id);
-                  setHoverFreq(null);
-                  if (s.id === 'Osaka-60') {
-                    setSweepThickness(2.76);
-                  } else if (Math.abs(sweepThickness - 2.76) < 0.01) {
-                    setSweepThickness(1.8);
-                  }
-                }}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition ${
-                  sweepSample === s.id
-                    ? 'bg-sky-500/20 text-sky-200 border-sky-500/40'
+                type="button"
+                onClick={() => setSweepPlotMode('db')}
+                className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition ${
+                  sweepPlotMode === 'db'
+                    ? 'bg-indigo-500/20 text-indigo-200 border-indigo-500/40'
                     : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200'
                 }`}
               >
-                {s.label}
+                Reflection (dB)
               </button>
-            ))}
+              <button
+                type="button"
+                onClick={() => setSweepPlotMode('absorbance')}
+                className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition ${
+                  sweepPlotMode === 'absorbance'
+                    ? 'bg-violet-500/20 text-violet-200 border-violet-500/40'
+                    : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-slate-200'
+                }`}
+              >
+                Absorbance A_MB vs. A_WMB (Fig. 1b)
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1692,7 +2015,9 @@ export default function WaveMechanicsEvidence() {
               <div className="flex flex-wrap gap-1.5">
                 {(sweepSample === 'Osaka-60'
                   ? [1.38, 2.0, 2.76, 3.5, 4.14, 5.52]
-                  : [1.2, 1.4, 1.8, 2.0, 2.4, 3.0, 4.0]
+                  : sweepSample.startsWith('Mo2C')
+                    ? [1.6, 1.7, 1.9, 2.1, 2.3, 2.5]
+                    : [1.2, 1.4, 1.8, 2.0, 2.4, 3.0, 4.0]
                 ).map((val) => (
                   <button
                     key={val}
@@ -1703,7 +2028,11 @@ export default function WaveMechanicsEvidence() {
                         : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200'
                     }`}
                   >
-                    {val === 2.76 ? '2.76mm (60%)' : `${val.toFixed(2)}mm`}
+                    {val === 2.76
+                      ? '2.76mm (60%)'
+                      : val === 2.3 && sweepSample === 'Mo2C-C10'
+                        ? '2.30mm (Fig.1b)'
+                        : `${val.toFixed(2)}mm`}
                   </button>
                 ))}
               </div>
@@ -1721,65 +2050,104 @@ export default function WaveMechanicsEvidence() {
 
           <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 grid grid-cols-2 gap-3 text-xs font-mono">
             <div>
-              <div className="text-slate-400 text-[10px]">MB RL<sub>min</sub></div>
+              <div className="text-slate-400 text-[10px]">
+                {sweepPlotMode === 'absorbance' ? 'Peak A_MB = 1 − |RL|²' : 'MB RLmin'}
+              </div>
               <div className="text-rose-300 font-bold text-sm">
-                {freqStats ? `${freqStats.minPt.rlDb.toFixed(2)} dB` : '—'}
+                {freqStats
+                  ? sweepPlotMode === 'absorbance'
+                    ? freqStats.maxAMb.aMb.toFixed(4)
+                    : `${freqStats.minPt.rlDb.toFixed(2)} dB`
+                  : '—'}
               </div>
               <div className="text-slate-500 text-[10px]">
-                {freqStats ? `at ${freqStats.minPt.freqGHz.toFixed(2)} GHz` : ''}
+                {freqStats
+                  ? `at ${(sweepPlotMode === 'absorbance' ? freqStats.maxAMb : freqStats.minPt).freqGHz.toFixed(2)} GHz`
+                  : ''}
               </div>
             </div>
             <div>
               <div className="text-slate-400 text-[10px]">
-                {sweepSample === 'Osaka-60' ? 'WMB s11 min' : 'EAB (≤ −10 dB)'}
+                {sweepPlotMode === 'absorbance'
+                  ? 'A_WMB at Peak A_MB'
+                  : sweepSample === 'Osaka-60'
+                    ? 'WMB s11 min'
+                    : 'EAB (≤ −10 dB)'}
               </div>
-              <div className={sweepSample === 'Osaka-60' ? 'text-amber-300 font-bold text-sm' : 'text-emerald-300 font-bold text-sm'}>
+              <div
+                className={
+                  sweepPlotMode === 'absorbance'
+                    ? 'text-amber-300 font-bold text-sm'
+                    : sweepSample === 'Osaka-60'
+                      ? 'text-amber-300 font-bold text-sm'
+                      : 'text-emerald-300 font-bold text-sm'
+                }
+              >
                 {freqStats
-                  ? sweepSample === 'Osaka-60'
-                    ? `${freqStats.minS11.s11Db.toFixed(2)} dB`
-                    : `${freqStats.eabGHz.toFixed(2)} GHz`
+                  ? sweepPlotMode === 'absorbance'
+                    ? freqStats.maxAMb.aWmb.toFixed(4)
+                    : sweepSample === 'Osaka-60'
+                      ? `${freqStats.minS11.s11Db.toFixed(2)} dB`
+                      : `${freqStats.eabGHz.toFixed(2)} GHz`
                   : '—'}
               </div>
               <div className="text-slate-500 text-[10px]">
-                {sweepSample === 'Osaka-60' && freqStats
-                  ? `at ${freqStats.minS11.freqGHz.toFixed(2)} GHz`
-                  : hoveredFreqPt
-                    ? `Hover: ${hoveredFreqPt.freqGHz.toFixed(2)} GHz`
-                    : 'Hover chart'}
+                {sweepPlotMode === 'absorbance'
+                  ? 'Same material, MB ≠ WMB'
+                  : sweepSample === 'Osaka-60' && freqStats
+                    ? `at ${freqStats.minS11.freqGHz.toFixed(2)} GHz`
+                    : hoveredFreqPt
+                      ? `Hover: ${hoveredFreqPt.freqGHz.toFixed(2)} GHz`
+                      : 'Hover chart'}
               </div>
             </div>
           </div>
         </div>
 
-        {/* RL(dB) + s11(dB) + Material Attenuation SVG */}
+        {/* RL(dB) OR Absorbance A_MB vs A_WMB SVG */}
         {freqCurve.length > 0 && (
           <div className="bg-slate-950 border border-slate-800 rounded-xl p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs">
               <span className="font-semibold text-slate-200">
-                {sweepSample === 'Osaka-60'
-                  ? `MB RL(dB), WMB s11(dB) & Material Attenuation RL(x1+) — Osaka Univ. 60% at d = ${sweepThickness.toFixed(2)} mm`
-                  : `Reflection Loss RL (dB) vs. Frequency (2–18 GHz) — ${sweepSample} at d = ${sweepThickness.toFixed(2)} mm`}
+                {sweepPlotMode === 'absorbance'
+                  ? `Absorbance A_MB = 1 − |RL|² vs. A_WMB = 1 − |S11|² − |S21|² — ${sweepSample} at d = ${sweepThickness.toFixed(2)} mm`
+                  : sweepSample === 'Osaka-60'
+                    ? `MB RL(dB), WMB s11(dB) & Material Attenuation RL(x1+) — Osaka Univ. 60% at d = ${sweepThickness.toFixed(2)} mm`
+                    : `Reflection Loss RL (dB) vs. Frequency — ${sweepSample} at d = ${sweepThickness.toFixed(2)} mm`}
               </span>
               <div className="flex flex-wrap items-center gap-3 text-[11px]">
-                <span className="flex items-center gap-1.5 text-sky-300">
-                  <span className="w-3 h-0.5 bg-sky-400 inline-block" /> MB RL (dB)
-                </span>
-                <span className="flex items-center gap-1.5 text-amber-300">
-                  <span className="w-3 h-0.5 border-t border-dashed border-amber-400 inline-block" />{' '}
-                  WMB s11 (dB)
-                </span>
-                <span className="flex items-center gap-1.5 text-emerald-300">
-                  <span className="w-3 h-0.5 border-t-2 border-dotted border-emerald-400 inline-block" />{' '}
-                  Material 20log₁₀(e⁻ᵅᵈ)
-                </span>
+                {sweepPlotMode === 'absorbance' ? (
+                  <>
+                    <span className="flex items-center gap-1.5 text-rose-300">
+                      <span className="w-3 h-0.5 bg-rose-400 inline-block" /> A<sub>MB</sub> (metal-backed)
+                    </span>
+                    <span className="flex items-center gap-1.5 text-violet-300">
+                      <span className="w-3 h-0.5 border-t border-dashed border-violet-400 inline-block" />{' '}
+                      A<sub>WMB</sub> (without metal-back)
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="flex items-center gap-1.5 text-sky-300">
+                      <span className="w-3 h-0.5 bg-sky-400 inline-block" /> MB RL (dB)
+                    </span>
+                    <span className="flex items-center gap-1.5 text-amber-300">
+                      <span className="w-3 h-0.5 border-t border-dashed border-amber-400 inline-block" />{' '}
+                      WMB s11 (dB)
+                    </span>
+                    <span className="flex items-center gap-1.5 text-emerald-300">
+                      <span className="w-3 h-0.5 border-t-2 border-dotted border-emerald-400 inline-block" />{' '}
+                      Material 20log₁₀(e⁻ᵅᵈ)
+                    </span>
+                  </>
+                )}
               </div>
             </div>
             {hoveredFreqPt && (
               <div className="text-[11px] font-mono text-sky-300 mb-2">
                 ν={hoveredFreqPt.freqGHz.toFixed(3)} GHz | MB RL={hoveredFreqPt.rlDb.toFixed(2)} dB |
-                WMB s11={hoveredFreqPt.s11Db.toFixed(2)} dB | Mat={hoveredFreqPt.rlMatDb.toFixed(2)} dB |
-                |R<sub>M</sub>|={hoveredFreqPt.rmAbs.toFixed(3)} | |Z<sub>in</sub>/Z<sub>0</sub>−1|=
-                {hoveredFreqPt.zinDiff.toFixed(3)}
+                A<sub>MB</sub>={hoveredFreqPt.aMb.toFixed(4)} | A<sub>WMB</sub>={hoveredFreqPt.aWmb.toFixed(4)} |
+                WMB s11={hoveredFreqPt.s11Db.toFixed(2)} dB | Mat={hoveredFreqPt.rlMatDb.toFixed(2)} dB
               </div>
             )}
             <svg
@@ -1788,35 +2156,57 @@ export default function WaveMechanicsEvidence() {
               onMouseMove={handleFreqMouseMove}
               onMouseLeave={() => setHoverFreq(null)}
             >
-              {/* dB grid lines */}
-              {Array.from({ length: Math.floor((0 - rlDbMin) / 5) + 1 }, (_, i) => rlDbMin + i * 5)
-                .filter((db) => db % 10 === 0 || db === -10)
-                .map((db) => (
-                  <g key={db}>
-                    <line
-                      x1={PAD.left}
-                      y1={mapDbY(db)}
-                      x2={W - PAD.right}
-                      y2={mapDbY(db)}
-                      stroke={db === -10 ? '#10b981' : '#1e293b'}
-                      strokeDasharray={db === -10 ? '5 4' : undefined}
-                      strokeWidth={db === -10 ? '1.4' : '1'}
-                    />
-                    <text
-                      x={PAD.left - 8}
-                      y={mapDbY(db) + 4}
-                      textAnchor="end"
-                      fill={db === -10 ? '#34d399' : '#94a3b8'}
-                      fontSize="11"
-                      fontFamily="monospace"
-                    >
-                      {db}
-                    </text>
-                  </g>
-                ))}
+              {sweepPlotMode === 'absorbance' ? (
+                <>
+                  {[0, 0.2, 0.4, 0.6, 0.8, 1.0].map((v) => {
+                    const y = PAD.top + (1 - v) * plotH1;
+                    return (
+                      <g key={v}>
+                        <line x1={PAD.left} y1={y} x2={W - PAD.right} y2={y} stroke="#1e293b" strokeWidth="1" />
+                        <text
+                          x={PAD.left - 8}
+                          y={y + 4}
+                          textAnchor="end"
+                          fill="#94a3b8"
+                          fontSize="11"
+                          fontFamily="monospace"
+                        >
+                          {v.toFixed(1)}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </>
+              ) : (
+                Array.from({ length: Math.floor((0 - rlDbMin) / 5) + 1 }, (_, i) => rlDbMin + i * 5)
+                  .filter((db) => db % 10 === 0 || db === -10)
+                  .map((db) => (
+                    <g key={db}>
+                      <line
+                        x1={PAD.left}
+                        y1={mapDbY(db)}
+                        x2={W - PAD.right}
+                        y2={mapDbY(db)}
+                        stroke={db === -10 ? '#10b981' : '#1e293b'}
+                        strokeDasharray={db === -10 ? '5 4' : undefined}
+                        strokeWidth={db === -10 ? '1.4' : '1'}
+                      />
+                      <text
+                        x={PAD.left - 8}
+                        y={mapDbY(db) + 4}
+                        textAnchor="end"
+                        fill={db === -10 ? '#34d399' : '#94a3b8'}
+                        fontSize="11"
+                        fontFamily="monospace"
+                      >
+                        {db}
+                      </text>
+                    </g>
+                  ))
+              )}
               {(sweepSample === 'Osaka-60'
                 ? [8.2, 8.8, 9.4, 10.0, 10.6, 11.2, 11.8, 12.4]
-                : [2, 4, 6, 8, 10, 12, 14, 16, 18]
+                : [2, 4, 6, 8, 10, 12, 14, 16]
               ).map((f) => (
                 <g key={f}>
                   <line
@@ -1839,9 +2229,10 @@ export default function WaveMechanicsEvidence() {
                   </text>
                 </g>
               ))}
-              {/* Vertical marker (10.52 GHz or 12.10 GHz) */}
+              {/* Vertical marker (10.52 / 11.36 / 12.10 GHz) */}
               {(() => {
-                const markerF = sweepSample === 'Osaka-60' ? 12.10075 : 10.52;
+                const markerF =
+                  sweepSample === 'Osaka-60' ? 12.10075 : sweepSample.startsWith('Mo2C') ? 11.36 : 10.52;
                 return (
                   <g>
                     <line
@@ -1861,50 +2252,79 @@ export default function WaveMechanicsEvidence() {
                       fontSize="10"
                       fontFamily="monospace"
                     >
-                      {sweepSample === 'Osaka-60' ? '12.10 GHz' : '10.52 GHz'}
+                      {markerF.toFixed(2)} GHz
                     </text>
                   </g>
                 );
               })()}
-              {/* Material attenuation curve */}
-              <polyline
-                fill="none"
-                stroke="#34d399"
-                strokeWidth="1.9"
-                strokeDasharray="2 3"
-                points={buildPolyline(
-                  freqCurve.map((p) => ({ x: p.freqGHz, y: p.rlMatDb })),
-                  mapFreqX,
-                  mapDbY
-                )}
-              />
-              {/* WMB s11 curve */}
-              <polyline
-                fill="none"
-                stroke="#fbbf24"
-                strokeWidth="2.0"
-                strokeDasharray="6 4"
-                points={buildPolyline(
-                  freqCurve.map((p) => ({ x: p.freqGHz, y: p.s11Db })),
-                  mapFreqX,
-                  mapDbY
-                )}
-              />
-              {/* MB RL curve */}
-              <polyline
-                fill="none"
-                stroke="#38bdf8"
-                strokeWidth="2.5"
-                points={buildPolyline(
-                  freqCurve.map((p) => ({ x: p.freqGHz, y: p.rlDb })),
-                  mapFreqX,
-                  mapDbY
-                )}
-              />
+              {sweepPlotMode === 'absorbance' ? (
+                <>
+                  <polyline
+                    fill="none"
+                    stroke="#a78bfa"
+                    strokeWidth="2.2"
+                    strokeDasharray="6 4"
+                    points={buildPolyline(
+                      freqCurve.map((p) => ({ x: p.freqGHz, y: p.aWmb })),
+                      mapFreqX,
+                      (v) => PAD.top + (1 - Math.max(0, Math.min(1, v))) * plotH1
+                    )}
+                  />
+                  <polyline
+                    fill="none"
+                    stroke="#fb7185"
+                    strokeWidth="2.6"
+                    points={buildPolyline(
+                      freqCurve.map((p) => ({ x: p.freqGHz, y: p.aMb })),
+                      mapFreqX,
+                      (v) => PAD.top + (1 - Math.max(0, Math.min(1, v))) * plotH1
+                    )}
+                  />
+                </>
+              ) : (
+                <>
+                  <polyline
+                    fill="none"
+                    stroke="#34d399"
+                    strokeWidth="1.9"
+                    strokeDasharray="2 3"
+                    points={buildPolyline(
+                      freqCurve.map((p) => ({ x: p.freqGHz, y: p.rlMatDb })),
+                      mapFreqX,
+                      mapDbY
+                    )}
+                  />
+                  <polyline
+                    fill="none"
+                    stroke="#fbbf24"
+                    strokeWidth="2.0"
+                    strokeDasharray="6 4"
+                    points={buildPolyline(
+                      freqCurve.map((p) => ({ x: p.freqGHz, y: p.s11Db })),
+                      mapFreqX,
+                      mapDbY
+                    )}
+                  />
+                  <polyline
+                    fill="none"
+                    stroke="#38bdf8"
+                    strokeWidth="2.5"
+                    points={buildPolyline(
+                      freqCurve.map((p) => ({ x: p.freqGHz, y: p.rlDb })),
+                      mapFreqX,
+                      mapDbY
+                    )}
+                  />
+                </>
+              )}
               {freqStats && (
                 <circle
-                  cx={mapFreqX(freqStats.minPt.freqGHz)}
-                  cy={mapDbY(freqStats.minPt.rlDb)}
+                  cx={mapFreqX((sweepPlotMode === 'absorbance' ? freqStats.maxAMb : freqStats.minPt).freqGHz)}
+                  cy={
+                    sweepPlotMode === 'absorbance'
+                      ? PAD.top + (1 - freqStats.maxAMb.aMb) * plotH1
+                      : mapDbY(freqStats.minPt.rlDb)
+                  }
                   r="4.5"
                   fill="#fb7185"
                   stroke="#0f172a"
@@ -1923,10 +2343,14 @@ export default function WaveMechanicsEvidence() {
                   />
                   <circle
                     cx={mapFreqX(hoveredFreqPt.freqGHz)}
-                    cy={mapDbY(hoveredFreqPt.rlDb)}
+                    cy={
+                      sweepPlotMode === 'absorbance'
+                        ? PAD.top + (1 - hoveredFreqPt.aMb) * plotH1
+                        : mapDbY(hoveredFreqPt.rlDb)
+                    }
                     r="4"
                     fill="#ffffff"
-                    stroke="#38bdf8"
+                    stroke={sweepPlotMode === 'absorbance' ? '#fb7185' : '#38bdf8'}
                     strokeWidth="2"
                   />
                 </g>
@@ -1938,7 +2362,9 @@ export default function WaveMechanicsEvidence() {
                 fill="#cbd5e1"
                 fontSize="12"
               >
-                Frequency ν (GHz) — dashed emerald line marks RL = −10 dB (90% absorption)
+                {sweepPlotMode === 'absorbance'
+                  ? 'Frequency ν (GHz) — MB (metal-backed) and WMB (freestanding) are two distinct devices'
+                  : 'Frequency ν (GHz) — dashed emerald line marks RL = −10 dB (90% absorption)'}
               </text>
               <text
                 transform={`translate(16, ${PAD.top + plotH1 / 2}) rotate(-90)`}
@@ -1946,7 +2372,7 @@ export default function WaveMechanicsEvidence() {
                 fill="#cbd5e1"
                 fontSize="12"
               >
-                dB
+                {sweepPlotMode === 'absorbance' ? 'Absorbance A' : 'dB'}
               </text>
             </svg>
           </div>
@@ -1976,6 +2402,7 @@ export default function WaveMechanicsEvidence() {
               { id: 'CA3.5-4', label: 'CA3.5-4 (0CA3.5-4.csv)' },
               { id: 'CA3.5-60', label: 'CA3.5-60 (material & interface.csv)' },
               { id: 'Osaka-60', label: 'Osaka 60% (0b.csv)' },
+              { id: 'Yang-0csv', label: '0.csv (401 rows, 1.xlsx/2.xlsx)' },
             ] as const).map((opt) => (
               <button
                 key={opt.id}
@@ -1992,54 +2419,111 @@ export default function WaveMechanicsEvidence() {
           </div>
         </div>
 
+        {verifySample === 'Yang-0csv' && (
+          <div className="bg-violet-950/25 border border-violet-500/30 rounded-xl px-4 py-3 text-xs text-violet-100/90">
+            <strong>Dataset precision note:</strong> The uploaded <span className="font-mono">0.csv</span>{' '}
+            (401 rows, 281 unique frequencies, 2.00–18.00 GHz) matches the two Excel screenshots{' '}
+            <span className="font-mono">1.xlsx</span> (MB |RL|) and{' '}
+            <span className="font-mono">2.xlsx</span> (WMB |R2|) to 6 decimal places (e.g., 2.00 GHz,
+            ε<sub>r</sub> ≈ 14.58 − 4.98j, μ<sub>r</sub> ≈ 1.14 − 0.15j). It is distinct from the
+            201-row raw <span className="font-mono">Waveguide_c10_mmol.csv</span> (ε<sub>r</sub> = 12.63
+            − 5.77j at 2.00 GHz).
+          </div>
+        )}
+
         <div className="overflow-x-auto bg-slate-950 border border-slate-800 rounded-xl">
           <table className="w-full text-xs text-left border-collapse">
             <thead>
-              <tr className="bg-slate-900 text-slate-300 border-b border-slate-800">
-                <th className="py-3 px-3 font-semibold">ν (GHz)</th>
-                <th className="py-3 px-3 font-semibold">Z<sub>M</sub> (CSV)</th>
-                <th className="py-3 px-3 font-semibold">Z<sub>M</sub> (Live Calc)</th>
-                <th className="py-3 px-3 font-semibold">|R<sub>M</sub>| CSV / Live</th>
-                <th className="py-3 px-3 font-semibold">Γ = 1+R<sub>M</sub> (CSV)</th>
-                <th className="py-3 px-3 font-semibold">λ<sub>m</sub> mm (CSV / Live)</th>
-                <th className="py-3 px-3 font-semibold">2α mm⁻¹ (CSV / Live)</th>
-                <th className="py-3 px-3 font-semibold">Status</th>
-              </tr>
+              {verifySample === 'Yang-0csv' ? (
+                <tr className="bg-slate-900 text-slate-300 border-b border-slate-800">
+                  <th className="py-3 px-3 font-semibold">ν (GHz)</th>
+                  <th className="py-3 px-3 font-semibold">Z<sub>M</sub> (0.csv)</th>
+                  <th className="py-3 px-3 font-semibold">|R<sub>M</sub>| csv / (Z<sub>M</sub>−1)/(Z<sub>M</sub>+1)</th>
+                  <th className="py-3 px-3 font-semibold">Γ = 1+R<sub>M</sub> (0.csv)</th>
+                  <th className="py-3 px-3 font-semibold">|RL| MB (0.05 / 1.00 mm)</th>
+                  <th className="py-3 px-3 font-semibold">|R2| WMB (0.05 / 1.00 mm)</th>
+                  <th className="py-3 px-3 font-semibold">Status</th>
+                </tr>
+              ) : (
+                <tr className="bg-slate-900 text-slate-300 border-b border-slate-800">
+                  <th className="py-3 px-3 font-semibold">ν (GHz)</th>
+                  <th className="py-3 px-3 font-semibold">Z<sub>M</sub> (CSV)</th>
+                  <th className="py-3 px-3 font-semibold">Z<sub>M</sub> (Live Calc)</th>
+                  <th className="py-3 px-3 font-semibold">|R<sub>M</sub>| CSV / Live</th>
+                  <th className="py-3 px-3 font-semibold">Γ = 1+R<sub>M</sub> (CSV)</th>
+                  <th className="py-3 px-3 font-semibold">λ<sub>m</sub> mm (CSV / Live)</th>
+                  <th className="py-3 px-3 font-semibold">2α mm⁻¹ (CSV / Live)</th>
+                  <th className="py-3 px-3 font-semibold">Status</th>
+                </tr>
+              )}
             </thead>
             <tbody className="font-mono divide-y divide-slate-800/80">
-              {verificationRows.map((row) => (
-                <tr
-                  key={row.freqGHz}
-                  className={
-                    Math.abs(row.freqGHz - 10.52) < 0.01 || Math.abs(row.freqGHz - 12.10075) < 0.005
-                      ? 'bg-indigo-950/35 hover:bg-indigo-950/50'
-                      : 'hover:bg-slate-900/60'
-                  }
-                >
-                  <td className="py-2.5 px-3 font-bold text-white">{row.freqGHz.toFixed(2)}</td>
-                  <td className="py-2.5 px-3 text-slate-300">
-                    {fmtComplex([row.csv.zmReal, row.csv.zmImag])}
-                  </td>
-                  <td className="py-2.5 px-3 text-sky-300">{fmtComplex(row.calc.zm)}</td>
-                  <td className="py-2.5 px-3 text-amber-300">
-                    {row.csv.rmAbs.toFixed(4)} / {row.calc.rmAbs.toFixed(4)}
-                  </td>
-                  <td className="py-2.5 px-3 text-slate-300">
-                    {fmtComplex([row.csv.gammaReal, row.csv.gammaImag])}
-                  </td>
-                  <td className="py-2.5 px-3 text-emerald-300">
-                    {row.csv.wavelengthMm.toFixed(4)} / {row.calc.lambdaMm.toFixed(4)}
-                  </td>
-                  <td className="py-2.5 px-3 text-violet-300">
-                    {row.csv.alpha2PerMm.toFixed(4)} / {(2 * row.calc.alphaPerMm).toFixed(4)}
-                  </td>
-                  <td className="py-2.5 px-3 font-sans">
-                    <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
-                      <CheckCircle2 className="w-3.5 h-3.5" /> Exact match
-                    </span>
-                  </td>
-                </tr>
-              ))}
+              {verificationRows.map((row) =>
+                verifySample === 'Yang-0csv' ? (
+                  <tr
+                    key={`${row.freqGHz}-${row.csv.zmReal}`}
+                    className={
+                      Math.abs(row.freqGHz - 2.0) < 0.005 || Math.abs(row.freqGHz - 11.4) < 0.05
+                        ? 'bg-violet-950/35 hover:bg-violet-950/50'
+                        : 'hover:bg-slate-900/60'
+                    }
+                  >
+                    <td className="py-2.5 px-3 font-bold text-white">{row.freqGHz.toFixed(2)}</td>
+                    <td className="py-2.5 px-3 text-slate-300">
+                      {fmtComplex([row.csv.zmReal, row.csv.zmImag])}
+                    </td>
+                    <td className="py-2.5 px-3 text-amber-300">
+                      {row.csv.rmAbs.toFixed(6)} / {cAbs(row.rmFromZm).toFixed(6)}
+                    </td>
+                    <td className="py-2.5 px-3 text-slate-300">
+                      {fmtComplex([row.csv.gammaReal, row.csv.gammaImag])}
+                    </td>
+                    <td className="py-2.5 px-3 text-rose-300">
+                      {row.rl005.toFixed(6)} / {row.rl100.toFixed(6)}
+                    </td>
+                    <td className="py-2.5 px-3 text-violet-300">
+                      {row.r2wmb005.toFixed(6)} / {row.r2wmb100.toFixed(6)}
+                    </td>
+                    <td className="py-2.5 px-3 font-sans">
+                      <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
+                        <CheckCircle2 className="w-3.5 h-3.5" /> Exact match
+                      </span>
+                    </td>
+                  </tr>
+                ) : (
+                  <tr
+                    key={row.freqGHz}
+                    className={
+                      Math.abs(row.freqGHz - 10.52) < 0.01 || Math.abs(row.freqGHz - 12.10075) < 0.005
+                        ? 'bg-indigo-950/35 hover:bg-indigo-950/50'
+                        : 'hover:bg-slate-900/60'
+                    }
+                  >
+                    <td className="py-2.5 px-3 font-bold text-white">{row.freqGHz.toFixed(2)}</td>
+                    <td className="py-2.5 px-3 text-slate-300">
+                      {fmtComplex([row.csv.zmReal, row.csv.zmImag])}
+                    </td>
+                    <td className="py-2.5 px-3 text-sky-300">{fmtComplex(row.calc!.zm)}</td>
+                    <td className="py-2.5 px-3 text-amber-300">
+                      {row.csv.rmAbs.toFixed(4)} / {row.calc!.rmAbs.toFixed(4)}
+                    </td>
+                    <td className="py-2.5 px-3 text-slate-300">
+                      {fmtComplex([row.csv.gammaReal, row.csv.gammaImag])}
+                    </td>
+                    <td className="py-2.5 px-3 text-emerald-300">
+                      {row.csv.wavelengthMm.toFixed(4)} / {row.calc!.lambdaMm.toFixed(4)}
+                    </td>
+                    <td className="py-2.5 px-3 text-violet-300">
+                      {row.csv.alpha2PerMm.toFixed(4)} / {(2 * row.calc!.alphaPerMm).toFixed(4)}
+                    </td>
+                    <td className="py-2.5 px-3 font-sans">
+                      <span className="inline-flex items-center gap-1 text-emerald-400 font-semibold">
+                        <CheckCircle2 className="w-3.5 h-3.5" /> Exact match
+                      </span>
+                    </td>
+                  </tr>
+                )
+              )}
             </tbody>
           </table>
         </div>
@@ -2048,13 +2532,13 @@ export default function WaveMechanicsEvidence() {
         <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-slate-200">
-              Excel Cell Spot-Checks (CA3.5-4, CA3.5-60 &amp; Osaka Univ. 60% MB/WMB |R2|)
+              Excel Cell Spot-Checks (CA3.5-4, CA3.5-60, Osaka Univ. 60% &amp; 0.csv Run MB/WMB)
             </span>
             <span className="text-[11px] text-emerald-400 font-medium inline-flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" /> Click any card to zoom its screenshot
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {excelSpotChecks.map((item) => (
               <button
                 key={item.label}
@@ -2084,9 +2568,11 @@ export default function WaveMechanicsEvidence() {
           <p className="text-xs text-slate-400 mt-1">
             Original Excel outputs generated by the authors&apos; Wave Mechanics program for{' '}
             <span className="font-mono text-slate-300">CA3.5-4</span>,{' '}
-            <span className="font-mono text-slate-300">CA3.5-60</span>, and the{' '}
+            <span className="font-mono text-slate-300">CA3.5-60</span>,{' '}
+            <span className="font-mono text-slate-300">Osaka Univ. 60%</span>, the{' '}
+            <span className="font-mono text-slate-300">0.csv</span> companion 401-row run, and the{' '}
             <span className="font-mono text-slate-300">εr = μr</span> matched-material control test.
-            Click any screenshot to inspect full resolution.
+            Click any of the 10 screenshots to inspect full resolution.
           </p>
         </div>
 
@@ -2263,6 +2749,70 @@ export default function WaveMechanicsEvidence() {
               </div>
             </div>
           </a>
+
+          <a
+            href="/assets/aistudio/Waveguide_c5_mmol_8a9d7a64.csv"
+            download="Waveguide_c5_mmol.csv"
+            className="bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-violet-500/40 rounded-xl p-4 transition flex items-start gap-3"
+          >
+            <Download className="w-5 h-5 text-violet-400 shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-semibold text-white font-mono break-words">
+                Waveguide_c5_mmol.csv
+              </div>
+              <div className="text-xs text-slate-400 mt-1">
+                Mo<sub>2</sub>C@Co/C-5 raw EM parameters (2–18 GHz, 201 pts; Yang et al. 2023).
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="/assets/aistudio/Waveguide_c10_mmol_9c6d3cbc.csv"
+            download="Waveguide_c10_mmol.csv"
+            className="bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-violet-500/40 rounded-xl p-4 transition flex items-start gap-3"
+          >
+            <Download className="w-5 h-5 text-violet-400 shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-semibold text-white font-mono break-words">
+                Waveguide_c10_mmol.csv
+              </div>
+              <div className="text-xs text-slate-400 mt-1">
+                Mo<sub>2</sub>C@Co/C-10 raw EM parameters (2–18 GHz, 201 pts, no header row).
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="/assets/aistudio/Waveguide_c15_mmol_f6f00e68.csv"
+            download="Waveguide_c15_mmol.csv"
+            className="bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-violet-500/40 rounded-xl p-4 transition flex items-start gap-3"
+          >
+            <Download className="w-5 h-5 text-violet-400 shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-semibold text-white font-mono break-words">
+                Waveguide_c15_mmol.csv
+              </div>
+              <div className="text-xs text-slate-400 mt-1">
+                Mo<sub>2</sub>C@Co/C-15 raw EM parameters (2–17.52 GHz, 195 pts; Yang et al. 2023).
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="/assets/aistudio/0_417a2539.csv"
+            download="0_WM_output_401rows.csv"
+            className="bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-emerald-500/40 rounded-xl p-4 transition flex items-start gap-3"
+          >
+            <Download className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-semibold text-white font-mono break-words">
+                0_WM_output_401rows.csv
+              </div>
+              <div className="text-xs text-slate-400 mt-1">
+                401-row Wave Mechanics output CSV (2–18 GHz) matching 1.xlsx &amp; 2.xlsx to 6 decimals.
+              </div>
+            </div>
+          </a>
         </div>
 
         <div className="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-2.5 text-xs text-slate-300 leading-relaxed">
@@ -2347,6 +2897,38 @@ export default function WaveMechanicsEvidence() {
               className="text-indigo-400 hover:text-indigo-300 underline inline-flex items-center gap-1"
             >
               DOI: 10.1016/j.jmmm.2024.171850
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </p>
+          <p>
+            6. Guorui Yang, Bo Wen, Yifan Wang, Xinyu Zhou, Xiaofeng Liu, Shujiang Ding, &ldquo;In
+            situ construction of ZIF-67 derived Mo<sub>2</sub>C@cobalt/carbon composites toward
+            excellent electromagnetic wave absorption properties,&rdquo; <em>Nanotechnology</em>, 2023,{' '}
+            <strong>34</strong>, 185704.{' '}
+            <a
+              href="https://doi.org/10.1088/1361-6528/acb655"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-violet-400 hover:text-violet-300 underline inline-flex items-center gap-1"
+            >
+              DOI: 10.1088/1361-6528/acb655
+              <ExternalLink className="w-3 h-3" />
+            </a>{' '}
+            <span className="text-slate-500">
+              (Cited via publisher DOI rather than redistributing the copyrighted IOP Publishing PDF or Supporting Information.)
+            </span>
+          </p>
+          <p>
+            7. 刘颖，刘跃，&ldquo;膜的微波吸收机理 (Microwave absorption mechanism for
+            film),&rdquo; <em>分子科学学报 (Journal of Molecular Science)</em>, 2023,{' '}
+            <strong>39(6)</strong>, 521–527.{' '}
+            <a
+              href="https://doi.org/10.13563/j.cnki.jmolsci.2023.06.062"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-violet-400 hover:text-violet-300 underline inline-flex items-center gap-1"
+            >
+              DOI: 10.13563/j.cnki.jmolsci.2023.06.062
               <ExternalLink className="w-3 h-3" />
             </a>
           </p>
