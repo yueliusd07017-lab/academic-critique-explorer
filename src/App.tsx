@@ -25,14 +25,16 @@ import {
   Copy,
   Check,
   Activity,
-  Mail
+  Mail,
+  Feather
 } from 'lucide-react';
 import WaveMechanicsEvidence from './components/WaveMechanicsEvidence';
 import RejectionLettersACS from './components/RejectionLettersACS';
 import IllusionOfIntegrity from './components/IllusionOfIntegrity';
+import WhyIDareToChallenge from './components/WhyIDareToChallenge';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'illusion_integrity' | 'rejection_acs' | 'wm_evidence' | 'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('illusion_integrity');
+  const [activeTab, setActiveTab] = useState<'why_i_dare' | 'illusion_integrity' | 'rejection_acs' | 'wm_evidence' | 'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('why_i_dare');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
   const [isPlaying3, setIsPlaying3] = useState(false);
@@ -132,6 +134,17 @@ export default function App() {
 
             {/* Navigation Tabs */}
             <nav className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-sm overflow-x-auto max-w-full">
+              <button
+                onClick={() => setActiveTab('why_i_dare')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'why_i_dare' 
+                    ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <Feather className="w-4 h-4" />
+                <span>Why I Dare to Uphold Wave Mechanics (英文专论)</span>
+              </button>
               <button
                 onClick={() => setActiveTab('illusion_integrity')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
@@ -359,6 +372,7 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'why_i_dare' && <WhyIDareToChallenge />}
         {activeTab === 'illusion_integrity' && <IllusionOfIntegrity />}
         {activeTab === 'rejection_acs' && <RejectionLettersACS />}
         {activeTab === 'wm_evidence' && <WaveMechanicsEvidence />}
