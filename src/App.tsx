@@ -34,7 +34,7 @@ import IllusionOfIntegrity from './components/IllusionOfIntegrity';
 import WhyIDareToChallenge from './components/WhyIDareToChallenge';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'why_i_dare' | 'illusion_integrity' | 'rejection_acs' | 'wm_evidence' | 'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('why_i_dare');
+  const [activeTab, setActiveTab] = useState<'why_i_dare' | 'illusion_integrity' | 'rejection_acs' | 'wm_evidence' | 'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('rejection_acs');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
   const [isPlaying3, setIsPlaying3] = useState(false);

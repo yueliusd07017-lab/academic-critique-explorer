@@ -32,7 +32,7 @@ interface EmailRecord {
 const ACS_EMAIL_RECORDS: EmailRecord[] = [
   {
     id: 'acs-june-25',
-    step: 'Email 1 of 3 — Initial Desk Rejection',
+    step: 'Email 1 of 5 — Initial Desk Rejection',
     date: '2025年06月25日 16:50 (星期三) | 25-Jun-2025',
     subject: 'Decision on Manuscript ID el-2025-01272k',
     from: 'ACS Applied Electronic Materials <onbehalfof@manuscriptcentral.com>',
@@ -53,7 +53,7 @@ const ACS_EMAIL_RECORDS: EmailRecord[] = [
   },
   {
     id: 'acs-june-27',
-    step: 'Email 2 of 3 — Scope & Popularity Clarification',
+    step: 'Email 2 of 5 — Scope & Popularity Clarification',
     date: '2025年06月27日 11:27 (星期五)',
     subject: 'Re: Re:Decision on Manuscript ID el-2025-01272k',
     from: 'Hyun Jae Kim <kim-office@aelm.acs.org> (Cc: m.g.b.drew@reading.ac.uk)',
@@ -74,8 +74,28 @@ const ACS_EMAIL_RECORDS: EmailRecord[] = [
       'Note the rhetorical pivot: after receiving supplementary materials, the editor insists the rejection is “not based on the popularity of the theory” and demands “experimental or computational demonstration” — even though the Wave Mechanics theory corrects errors within established transmission line theory using already-published experimental data.',
   },
   {
+    id: 'acs-june-25-reply-thread',
+    step: 'Supplemental Capture 1 — Expanded Thread (June 27 + Author Reply of June 25)',
+    date: '2025年06月27日 11:27（展开含 2025年06月25日 10:29 作者回信）',
+    subject: 'Re: Re:Decision on Manuscript ID el-2025-01272k (Full Expanded Thread)',
+    from: 'yueliusd <yueliusd@163.com> → Hyun Jae Kim <kim-office@aelm.acs.org> (Cc: m.g.b.drew@rdg.ac.uk)',
+    senderRole: 'Yue Liu (Author) — Full Thread Capture',
+    screenshot: '/assets/aistudio/20_dc3cf3eb.jpg',
+    screenshotLabel: 'Supplemental full-thread screenshot (20_dc3cf3eb.jpg)',
+    badgeColor: 'amber',
+    body: [
+      '[Summary of Yue Liu’s June 25, 2025 (10:29) Reply Shown in Full Thread]',
+      '• Thanked the editor for reviewing the submission, while pushing back against equating non-mainstream views with lacking clear evidence.',
+      '• Pointed directly to Supplementary Materials IVB on Preprints.org (attached alongside the email) as evidence that existing microwave absorption theories are fundamentally flawed.',
+      '• Shared curated references on scientific self-correction and editorial openness, including Feynman’s “Cargo Cult Science” lecture, articles in Scientific American, Wired, and MIT Press Reader on admitting scientific error and “utter honesty,” and Nature’s editorial piece praising error detectors (DOI: 10.1038/d41586-019-03909-2).',
+      '• Closed by noting the unspoken publishing norm discouraging direct criticism, with the original June 25 (16:50) ACS decision email quoted in full below.',
+    ],
+    auditNote:
+      'Supplemental long screenshot (1666×2980) preserves the complete, uncollapsed email chain linking Prof. Hyun Jae Kim’s initial desk rejection (June 25, 16:50), Yue Liu’s evidentiary reply with Supplementary Materials IVB (June 25, 10:29), and the editor’s June 27 scope clarification.',
+  },
+  {
     id: 'acs-june-30',
-    step: 'Email 3 of 3 — Final Closing Reply',
+    step: 'Email 3 of 5 — Final Closing Reply',
     date: '2025年06月30日 10:14 (星期一)',
     subject: 'Re: Re:Re: Re:Decision on Manuscript ID el-2025-01272k',
     from: 'Hyun Jae Kim <kim-office@aelm.acs.org> (Cc: m.g.b.drew@rdg.ac.uk)',
@@ -91,6 +111,26 @@ const ACS_EMAIL_RECORDS: EmailRecord[] = [
     ],
     auditNote:
       'Thread closed with a boilerplate refusal. Notice the signature lists Prof. Hyun Jae Kim as “Associate Editor” here, whereas the June 25 decision letter listed “Deputy Editor.”',
+  },
+  {
+    id: 'acs-june-27-reply-thread',
+    step: 'Supplemental Capture 2 — Expanded Thread (June 30 + Highlighted Rebuttal of June 27)',
+    date: '2025年06月30日 10:14（展开含 2025年06月27日 01:33 作者高亮反驳信）',
+    subject: 'Re: Re:Re: Re:Decision on Manuscript ID el-2025-01272k (Full Expanded Thread)',
+    from: 'yueliusd <yueliusd@163.com> → Hyun Jae Kim <kim-office@aelm.acs.org> (Cc: m.g.b.drew@rdg.ac.uk)',
+    senderRole: 'Yue Liu (Author) — Full Highlighted Rebuttal Thread',
+    screenshot: '/assets/aistudio/19_bda1e66a.jpg',
+    screenshotLabel: 'Supplemental full-thread screenshot (19_bda1e66a.jpg)',
+    badgeColor: 'rose',
+    body: [
+      '[Summary of Yue Liu’s June 27, 2025 (01:33) Rebuttal Highlighted in Yellow]',
+      '• Directly quoted the editor’s requirement for “experimental or computational demonstration” and argued that the journal was rejecting the work based on publication volume rather than checking actual data or calculations.',
+      '• Highlighted the central claim: the authors had already proven their conclusion holds for any published experimental dataset and any computation derived from published data — even datasets previously cited to support the older theory — and invited the editor to supply any single dataset contradicting it.',
+      '• Highlighted that a brief editorial desk-screen cannot legitimately verify or dismiss such a claim; it requires substantive peer review and back-and-forth discussion between authors and reviewers.',
+      '• Referenced and attached supporting literature on reforming peer review and pseudoskeptical rejection: M. J. T. F. Cabbolet (J. Acad. Ethics, 2025, DOI: 10.1007/s10805-025-09646-8) and M. Hanlon (“Cargo Cult Science,” European Review, 2013, 21(S1), S51–S55, DOI: 10.1017/S1062798713000124), alongside Richard Feynman’s cargo cult science critique and additional commentary on scientific error correction.',
+    ],
+    auditNote:
+      'Supplemental long screenshot (1662×5394) documents the entire uncollapsed correspondence chain from June 25 through June 30, including the author’s highlighted June 27 methodological rebuttal and attached references (Cabbolet 2025, Hanlon 2013). Click Zoom to inspect the full email thread directly.',
   },
 ];
 
@@ -331,13 +371,15 @@ export default function RejectionLettersACS() {
               </span>
             </h2>
             <p className="text-xs text-slate-400 mt-1">
-              Verbatim text paired with the 3 original email screenshots from{' '}
+              Correspondence records paired with 3 concise captures and 2 newly supplemented
+              full-thread expanded captures (<span className="font-mono">20_dc3cf3eb.jpg</span>{' '}
+              &amp; <span className="font-mono">19_bda1e66a.jpg</span>) from{' '}
               <em>ACS Applied Electronic Materials</em> (June 25–30, 2025). Click any screenshot to
               inspect full resolution.
             </p>
           </div>
           <span className="text-xs font-mono text-slate-400 bg-slate-950 border border-slate-800 px-3 py-1 rounded-lg">
-            3 Emails • Desk Rejection (No Peer Review)
+            5 Screenshots • Full Thread Archived
           </span>
         </div>
 
