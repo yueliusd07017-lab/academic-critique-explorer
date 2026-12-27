@@ -27,16 +27,22 @@ import {
   Activity,
   Mail,
   Feather,
-  Stamp
+  Stamp,
+  EyeOff,
+  History,
+  Gavel
 } from 'lucide-react';
 import WaveMechanicsEvidence from './components/WaveMechanicsEvidence';
 import RejectionLettersACS from './components/RejectionLettersACS';
 import IllusionOfIntegrity from './components/IllusionOfIntegrity';
 import WhyIDareToChallenge from './components/WhyIDareToChallenge';
 import IntellectualLegalPlunder from './components/IntellectualLegalPlunder';
+import WhatAcademiaCannotReport from './components/WhatAcademiaCannotReport';
+import FilteredHistory from './components/FilteredHistory';
+import ScientificAccountability from './components/ScientificAccountability';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'legal_plunder' | 'why_i_dare' | 'illusion_integrity' | 'rejection_acs' | 'wm_evidence' | 'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('legal_plunder');
+  const [activeTab, setActiveTab] = useState<'accountability' | 'filtered_history' | 'cannot_report' | 'legal_plunder' | 'why_i_dare' | 'illusion_integrity' | 'rejection_acs' | 'wm_evidence' | 'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('accountability');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
   const [isPlaying3, setIsPlaying3] = useState(false);
@@ -136,6 +142,39 @@ export default function App() {
 
             {/* Navigation Tabs */}
             <nav className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-sm overflow-x-auto max-w-full">
+              <button
+                onClick={() => setActiveTab('accountability')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'accountability' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <Gavel className="w-4 h-4" />
+                <span>Scientific Accountability (英文专论)</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('filtered_history')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'filtered_history' 
+                    ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <History className="w-4 h-4" />
+                <span>被筛选过的历史 (淹没战术)</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('cannot_report')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'cannot_report' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <EyeOff className="w-4 h-4" />
+                <span>什么是学术界不能报道的</span>
+              </button>
               <button
                 onClick={() => setActiveTab('legal_plunder')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
@@ -385,6 +424,9 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'accountability' && <ScientificAccountability />}
+        {activeTab === 'filtered_history' && <FilteredHistory />}
+        {activeTab === 'cannot_report' && <WhatAcademiaCannotReport />}
         {activeTab === 'legal_plunder' && <IntellectualLegalPlunder />}
         {activeTab === 'why_i_dare' && <WhyIDareToChallenge />}
         {activeTab === 'illusion_integrity' && <IllusionOfIntegrity />}
