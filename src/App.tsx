@@ -31,7 +31,8 @@ import {
   EyeOff,
   History,
   Gavel,
-  Flame
+  Flame,
+  SearchCheck
 } from 'lucide-react';
 import WaveMechanicsEvidence from './components/WaveMechanicsEvidence';
 import RejectionLettersACS from './components/RejectionLettersACS';
@@ -42,9 +43,10 @@ import WhatAcademiaCannotReport from './components/WhatAcademiaCannotReport';
 import FilteredHistory from './components/FilteredHistory';
 import ScientificAccountability from './components/ScientificAccountability';
 import NatureBrokenHalo from './components/NatureBrokenHalo';
+import TmdsReviewAudit from './components/TmdsReviewAudit';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'nature_halo' | 'accountability' | 'filtered_history' | 'cannot_report' | 'legal_plunder' | 'why_i_dare' | 'illusion_integrity' | 'rejection_acs' | 'wm_evidence' | 'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('nature_halo');
+  const [activeTab, setActiveTab] = useState<'tmds_audit' | 'nature_halo' | 'accountability' | 'filtered_history' | 'cannot_report' | 'legal_plunder' | 'why_i_dare' | 'illusion_integrity' | 'rejection_acs' | 'wm_evidence' | 'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('tmds_audit');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
   const [isPlaying3, setIsPlaying3] = useState(false);
@@ -144,6 +146,17 @@ export default function App() {
 
             {/* Navigation Tabs */}
             <nav className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-sm overflow-x-auto max-w-full">
+              <button
+                onClick={() => setActiveTab('tmds_audit')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'tmds_audit' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <SearchCheck className="w-4 h-4" />
+                <span>70-Page NML Review Audit (最新)</span>
+              </button>
               <button
                 onClick={() => setActiveTab('nature_halo')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
@@ -437,6 +450,7 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'tmds_audit' && <TmdsReviewAudit />}
         {activeTab === 'nature_halo' && <NatureBrokenHalo />}
         {activeTab === 'accountability' && <ScientificAccountability />}
         {activeTab === 'filtered_history' && <FilteredHistory />}
