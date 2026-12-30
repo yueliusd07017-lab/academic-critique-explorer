@@ -33,7 +33,8 @@ import {
   Gavel,
   Flame,
   SearchCheck,
-  Sparkles
+  Sparkles,
+  FileSearch
 } from 'lucide-react';
 import WaveMechanicsEvidence from './components/WaveMechanicsEvidence';
 import RejectionLettersACS from './components/RejectionLettersACS';
@@ -47,9 +48,11 @@ import NatureBrokenHalo from './components/NatureBrokenHalo';
 import TmdsReviewAudit from './components/TmdsReviewAudit';
 import NatCommunAudit from './components/NatCommunAudit';
 import AdaptiveIlpAudit from './components/AdaptiveIlpAudit';
+import BaiduDarkAgeDebate from './components/BaiduDarkAgeDebate';
+import AfmSong2020Audit from './components/AfmSong2020Audit';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'adaptive_ilp_audit' | 'nat_commun_audit' | 'tmds_audit' | 'nature_halo' | 'accountability' | 'filtered_history' | 'cannot_report' | 'legal_plunder' | 'why_i_dare' | 'illusion_integrity' | 'rejection_acs' | 'wm_evidence' | 'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('adaptive_ilp_audit');
+  const [activeTab, setActiveTab] = useState<'afm_2020_audit' | 'baidu_debate' | 'adaptive_ilp_audit' | 'nat_commun_audit' | 'tmds_audit' | 'nature_halo' | 'accountability' | 'filtered_history' | 'cannot_report' | 'legal_plunder' | 'why_i_dare' | 'illusion_integrity' | 'rejection_acs' | 'wm_evidence' | 'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('afm_2020_audit');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
   const [isPlaying3, setIsPlaying3] = useState(false);
@@ -149,6 +152,28 @@ export default function App() {
 
             {/* Navigation Tabs */}
             <nav className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-sm overflow-x-auto max-w-full">
+              <button
+                onClick={() => setActiveTab('afm_2020_audit')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'afm_2020_audit' 
+                    ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <FileSearch className="w-4 h-4" />
+                <span>AFM 2020 Review Audit (最新)</span>
+              </button>
+              <button
+                onClick={() => setActiveTab('baidu_debate')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'baidu_debate' 
+                    ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>与百度争论 (1&amp;2)</span>
+              </button>
               <button
                 onClick={() => setActiveTab('adaptive_ilp_audit')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
@@ -475,6 +500,8 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'afm_2020_audit' && <AfmSong2020Audit />}
+        {activeTab === 'baidu_debate' && <BaiduDarkAgeDebate />}
         {activeTab === 'adaptive_ilp_audit' && <AdaptiveIlpAudit />}
         {activeTab === 'nat_commun_audit' && <NatCommunAudit />}
         {activeTab === 'tmds_audit' && <TmdsReviewAudit />}
