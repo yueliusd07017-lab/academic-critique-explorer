@@ -34,7 +34,8 @@ import {
   Flame,
   SearchCheck,
   Sparkles,
-  FileSearch
+  FileSearch,
+  Calculator
 } from 'lucide-react';
 import WaveMechanicsEvidence from './components/WaveMechanicsEvidence';
 import RejectionLettersACS from './components/RejectionLettersACS';
@@ -50,9 +51,10 @@ import NatCommunAudit from './components/NatCommunAudit';
 import AdaptiveIlpAudit from './components/AdaptiveIlpAudit';
 import BaiduDarkAgeDebate from './components/BaiduDarkAgeDebate';
 import AfmSong2020Audit from './components/AfmSong2020Audit';
+import WaveAbsorbCalculatorIntro from './components/WaveAbsorbCalculatorIntro';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'afm_2020_audit' | 'baidu_debate' | 'adaptive_ilp_audit' | 'nat_commun_audit' | 'tmds_audit' | 'nature_halo' | 'accountability' | 'filtered_history' | 'cannot_report' | 'legal_plunder' | 'why_i_dare' | 'illusion_integrity' | 'rejection_acs' | 'wm_evidence' | 'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('afm_2020_audit');
+  const [activeTab, setActiveTab] = useState<'wave_absorb_calc' | 'afm_2020_audit' | 'baidu_debate' | 'adaptive_ilp_audit' | 'nat_commun_audit' | 'tmds_audit' | 'nature_halo' | 'accountability' | 'filtered_history' | 'cannot_report' | 'legal_plunder' | 'why_i_dare' | 'illusion_integrity' | 'rejection_acs' | 'wm_evidence' | 'alchemy' | 'paradigm' | 'article' | 'article2' | 'archive' | 'cases' | 'analogy' | 'poverty' | 'fabrication' | 'archive_jmse' | 'ai_audit' | 'leftover_science' | 'positive_energy' | 'ironclad_proof' | 'absurd_theater' | 'tragedy_whistleblowers' | 'makeshift_troupe' | 'integrity_fabrication'>('wave_absorb_calc');
   const [isPlaying1, setIsPlaying1] = useState(false);
   const [isPlaying2, setIsPlaying2] = useState(false);
   const [isPlaying3, setIsPlaying3] = useState(false);
@@ -152,6 +154,17 @@ export default function App() {
 
             {/* Navigation Tabs */}
             <nav className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-sm overflow-x-auto max-w-full">
+              <button
+                onClick={() => setActiveTab('wave_absorb_calc')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'wave_absorb_calc' 
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shadow' 
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <Calculator className="w-4 h-4" />
+                <span>WaveAbsorbCalculator (英文介绍)</span>
+              </button>
               <button
                 onClick={() => setActiveTab('afm_2020_audit')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
@@ -500,6 +513,7 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'wave_absorb_calc' && <WaveAbsorbCalculatorIntro />}
         {activeTab === 'afm_2020_audit' && <AfmSong2020Audit />}
         {activeTab === 'baidu_debate' && <BaiduDarkAgeDebate />}
         {activeTab === 'adaptive_ilp_audit' && <AdaptiveIlpAudit />}
