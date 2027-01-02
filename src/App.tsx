@@ -40,8 +40,10 @@ import BaiduDarkAgeDebate from './components/BaiduDarkAgeDebate';
 import AfmSong2020Audit from './components/AfmSong2020Audit';
 import WaveAbsorbCalculatorIntro from './components/WaveAbsorbCalculatorIntro';
 import FormalismRetractionCritique from './components/FormalismRetractionCritique';
+import IssaquahHolidayLights from './components/IssaquahHolidayLights';
 
 type ActiveTab =
+  | 'issaquah_lights'
   | 'formalism_retraction'
   | 'wave_absorb_calc'
   | 'afm_2020_audit'
@@ -62,7 +64,7 @@ type ActiveTab =
   | 'integrity_fabrication';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('formalism_retraction');
+  const [activeTab, setActiveTab] = useState<ActiveTab>('issaquah_lights');
   const [copied, setCopied] = useState(false);
 
   const videoRef11 = useRef<HTMLVideoElement>(null);
@@ -111,6 +113,17 @@ export default function App() {
 
             {/* Navigation Tabs */}
             <nav className="flex items-center bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-sm overflow-x-auto max-w-full">
+              <button
+                onClick={() => setActiveTab('issaquah_lights')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
+                  activeTab === 'issaquah_lights'
+                    ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30 shadow'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                }`}
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Issaquah 圣诞夜景 (新)</span>
+              </button>
               <button
                 onClick={() => setActiveTab('formalism_retraction')}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg transition font-medium whitespace-nowrap ${
@@ -316,6 +329,7 @@ export default function App() {
 
       {/* Main Content Body */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8">
+        {activeTab === 'issaquah_lights' && <IssaquahHolidayLights />}
         {activeTab === 'formalism_retraction' && <FormalismRetractionCritique />}
         {activeTab === 'wave_absorb_calc' && <WaveAbsorbCalculatorIntro />}
         {activeTab === 'afm_2020_audit' && <AfmSong2020Audit />}
