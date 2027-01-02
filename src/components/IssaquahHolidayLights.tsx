@@ -96,6 +96,20 @@ const HOLIDAY_PHOTOS: GalleryPhoto[] = [
     caption: '茂密的冷杉和光秃的冬树掩映着一栋浅色两层木屋，清脆的银白冰柱灯勾出屋檐轮廓，廊前几只发光充气小偶聚成一团，为寂静的冬夜添上一抹可爱的温度。',
     mood: '柔和清冷',
   },
+  {
+    id: 12,
+    src: '/assets/aistudio/image_93029efe.png',
+    title: '驯鹿小径（Reindeer Crossing）',
+    caption: '暖光打亮的木栅栏上挂着红白糖果柱镶边的“Reindeer Crossing”路牌。顺着湿润的弯道望去，高大冷杉下立着金黄发光的驯鹿剪影与带星车库小屋，远处三扇尖顶老虎窗缀满蓝紫彩灯，把柏油路面映出淡淡紫晕。',
+    mood: '暖金童趣',
+  },
+  {
+    id: 13,
+    src: '/assets/aistudio/image_396b6c09.png',
+    title: '拐角山坡上的童话窗灯',
+    caption: '巨型常青树守护着一栋转角住宅，高挑的坡顶落地窗里透出温暖的室内圣诞树光辉。门前草坡排满红白糖果灯柱，蓝、绿地灯分列两侧，金色驯鹿、红胖雪人与戴红帽的发光大雪怪齐聚一堂，热闹而充满节日欢喜。',
+    mood: '欢喜热闹',
+  },
 ];
 
 const ESSAY_MARKDOWN = `# 冬夜里的微光与秩序：美国 Issaquah 圣诞至新年夜游记
@@ -166,7 +180,7 @@ export default function IssaquahHolidayLights() {
             </span>
             <span className="inline-flex items-center gap-1.5 text-slate-300">
               <Camera className="w-3.5 h-3.5 text-sky-400" />
-              实拍影像：1 段夜景视频 + 11 幅冬夜街拍
+              实拍影像：1 段夜景视频 + 13 幅冬夜街拍
             </span>
           </div>
         </div>
@@ -265,7 +279,7 @@ export default function IssaquahHolidayLights() {
               <Camera className="w-5 h-5 text-amber-400" />
               实拍图集（点击图片可放大浏览）
             </h2>
-            <span className="text-xs text-slate-400">共 11 幅现场摄影</span>
+            <span className="text-xs text-slate-400">共 13 幅现场摄影</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
